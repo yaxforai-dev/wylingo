@@ -10424,7 +10424,7 @@
     return path;
   }
   var removeDoubleSlashes = (path) => path.replace(/[\\/]{2,}/g, "/");
-  var joinPaths = (paths) => removeDoubleSlashes(paths.join("/"));
+  var joinPaths = (paths2) => removeDoubleSlashes(paths2.join("/"));
   function removeTrailingSlash(path, minLength = 0) {
     let end = path.length;
     while (end > minLength && path.charCodeAt(end - 1) === 47) {
@@ -12565,13 +12565,13 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     return et3.secs[s - 1] ?? null;
   }
   var PRACTICES = [
-    { id: "lecciones", name: "Lecciones nuevas", note: "Vocabulario y primeras frases", icon: "\u{1F4D8}" },
-    { id: "conversacion", name: "Conversaci\xF3n", note: "Habla en voz alta", icon: "\u{1F399}\uFE0F" },
-    { id: "personalizada", name: "Pr\xE1ctica personalizada", note: "Con tus fallos", icon: "\u{1F3AF}" },
-    { id: "historias", name: "Historias", note: "Lee y escucha", icon: "\u{1F4D6}" },
-    { id: "radio", name: "Radio", note: "El programa de WyLingo", icon: "\u{1F4FB}" },
-    { id: "repaso", name: "Repaso", note: "Vuelve sobre la secci\xF3n", icon: "\u{1F501}" },
-    { id: "test", name: "Test final", note: "Aprueba con un 80 %", icon: "\u{1F3C1}" }
+    { id: "lecciones", name: "Lecciones nuevas", note: "Vocabulario y primeras frases", icon: "book" },
+    { id: "conversacion", name: "Conversaci\xF3n", note: "Habla en voz alta", icon: "mic" },
+    { id: "personalizada", name: "Pr\xE1ctica personalizada", note: "Con tus fallos", icon: "target" },
+    { id: "historias", name: "Historias", note: "Lee y escucha", icon: "story" },
+    { id: "radio", name: "Radio", note: "El programa de WyLingo", icon: "radio" },
+    { id: "repaso", name: "Repaso", note: "Vuelve sobre la secci\xF3n", icon: "review" },
+    { id: "test", name: "Test final", note: "Aprueba con un 80 %", icon: "flag" }
   ];
 
   // src/lib/router.ts
@@ -12745,8 +12745,62 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   // src/assets/wylson/celebracion.png
   var celebracion_default = "./assets/OF7UGXGH.png";
 
-  // src/screens/Home.tsx
+  // src/components/Icon.tsx
   var import_jsx_runtime27 = __toESM(require_jsx_runtime());
+  var paths = {
+    book: /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M4 5.5h7a3 3 0 0 1 3 3V19a2.5 2.5 0 0 0-2.5-2.5H4z" }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M20 5.5h-7a3 3 0 0 0-3 3V19a2.5 2.5 0 0 1 2.5-2.5H20z" })
+    ] }),
+    mic: /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("rect", { x: "9", y: "3", width: "6", height: "11", rx: "3" }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M5 11a7 7 0 0 0 14 0" }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M12 18v3" })
+    ] }),
+    target: /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("circle", { cx: "12", cy: "12", r: "8.5" }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("circle", { cx: "12", cy: "12", r: "4" }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("circle", { cx: "12", cy: "12", r: "0.6", fill: "currentColor" })
+    ] }),
+    story: /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M5 4h9a3 3 0 0 1 3 3v13H8a3 3 0 0 0-3 3z" }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M8 8h6M8 12h6" })
+    ] }),
+    radio: /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("circle", { cx: "12", cy: "12", r: "2.4" }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M7.8 7.8a6 6 0 0 0 0 8.4M16.2 16.2a6 6 0 0 0 0-8.4" }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M5 5a10 10 0 0 0 0 14M19 19a10 10 0 0 0 0-14" })
+    ] }),
+    review: /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M4 12a8 8 0 1 0 2.5-5.8" }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M4 4v4h4" })
+    ] }),
+    flag: /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M6 21V4" }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M6 4h11l-2.5 4L17 12H6z" })
+    ] })
+  };
+  function Icon({ name, size = 22 }) {
+    return /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(
+      "svg",
+      {
+        className: "wl-icon",
+        width: size,
+        height: size,
+        viewBox: "0 0 24 24",
+        fill: "none",
+        stroke: "currentColor",
+        strokeWidth: "1.9",
+        strokeLinecap: "round",
+        strokeLinejoin: "round",
+        "aria-hidden": "true",
+        children: paths[name] ?? paths.book
+      }
+    );
+  }
+
+  // src/screens/Home.tsx
+  var import_jsx_runtime28 = __toESM(require_jsx_runtime());
   function nextUp(progress) {
     const [e2, s] = progress.cur;
     for (let etapa = e2; etapa <= 8; etapa++) {
@@ -12766,10 +12820,10 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const section = sectionIndex(e2, s);
     const done = completedSections(progress);
     const pct = Math.round(done / TOTAL_SECTIONS * 100);
-    return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "wl-screen", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("section", { className: "wl-hero", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "wl-hero__text", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("p", { className: "wl-eyebrow", children: [
+    return /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "wl-screen", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("section", { className: "wl-hero", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "wl-hero__text", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("p", { className: "wl-eyebrow", children: [
             "Etapa ",
             e2,
             " \xB7 ",
@@ -12777,35 +12831,35 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             " \xB7 Secci\xF3n ",
             s
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("h1", { className: "wl-hero__title", children: section?.t ?? `Secci\xF3n ${s}` }),
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "wl-hero__note", children: meta.name }),
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "wl-btn wl-btn--primary", onClick: () => go2(`/seccion/${e2}/${s}`), children: "Continuar" })
+          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("h1", { className: "wl-hero__title", children: section?.t ?? `Secci\xF3n ${s}` }),
+          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("p", { className: "wl-hero__note", children: meta.name }),
+          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { type: "button", className: "wl-btn wl-btn--primary", onClick: () => go2(`/seccion/${e2}/${s}`), children: "Continuar" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("img", { className: "wl-hero__cat", src: done > 0 ? celebracion_default : saludo_default, alt: "Wylingo" })
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("img", { className: "wl-hero__cat", src: done > 0 ? celebracion_default : saludo_default, alt: "Wylingo" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("section", { className: "wl-strip", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "wl-strip__item", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("b", { children: done }),
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { children: "secciones hechas" })
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("section", { className: "wl-strip", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "wl-strip__item", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("b", { children: done }),
+          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { children: "secciones hechas" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "wl-strip__item", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("b", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "wl-strip__item", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("b", { children: [
             pct,
             " %"
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { children: "del curso" })
+          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { children: "del curso" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "wl-strip__item", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("b", { children: score(progress) }),
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { children: "de 129 de Score" })
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "wl-strip__item", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("b", { children: score(progress) }),
+          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { children: "de 129 de Score" })
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("section", { className: "wl-block", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("h2", { className: "wl-h2", children: "Tus siete pr\xE1cticas" }),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "wl-sub", children: "Cada secci\xF3n las trae todas. Aqu\xED tienes la de ahora mismo." }),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "wl-practices", children: PRACTICES.map((p) => {
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("section", { className: "wl-block", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("h2", { className: "wl-h2", children: "Tus siete pr\xE1cticas" }),
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("p", { className: "wl-sub", children: "Cada secci\xF3n las trae todas. Aqu\xED tienes la de ahora mismo." }),
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "wl-practices", children: PRACTICES.map((p) => {
           const finished = practiceDone(progress, e2, s, p.id);
-          return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(
+          return /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(
             "button",
             {
               type: "button",
@@ -12814,40 +12868,40 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
                 p.id === "historias" ? `/historia/${e2}/${s}` : p.id === "radio" ? `/radio/${e2}/${s}` : `/practica/${e2}/${s}/${p.id}`
               ),
               children: [
-                /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "wl-practice__icon", children: finished ? "\u2713" : p.icon }),
-                /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "wl-practice__name", children: p.name }),
-                /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "wl-practice__note", children: p.note })
+                /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "wl-practice__icon", children: finished ? "\u2713" : /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Icon, { name: p.icon }) }),
+                /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "wl-practice__name", children: p.name }),
+                /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "wl-practice__note", children: p.note })
               ]
             },
             p.id
           );
         }) })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("section", { className: "wl-block", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "wl-rowhead", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("h2", { className: "wl-h2", children: "Tus mundos" }),
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "wl-link", onClick: () => go2("/mundos"), children: "Ver los 8" })
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("section", { className: "wl-block", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "wl-rowhead", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("h2", { className: "wl-h2", children: "Tus mundos" }),
+          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { type: "button", className: "wl-link", onClick: () => go2("/mundos"), children: "Ver los 8" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "wl-worlds", children: INDEX.etapas.map((et3) => {
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "wl-worlds", children: INDEX.etapas.map((et3) => {
           const total = et3.count;
           let fin = 0;
           for (let i = 1; i <= total; i++) if ((progress.p[`${et3.n}-${i}`] ?? 0) === 127) fin++;
           const on2 = e2 === et3.n;
-          return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(
+          return /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(
             "button",
             {
               type: "button",
               className: `wl-world${on2 ? " is-on" : ""}`,
               onClick: () => go2(`/mundo/${et3.n}`),
               children: [
-                /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "wl-world__badge", children: et3.cefr }),
-                /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "wl-world__n", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "wl-world__badge", children: et3.cefr }),
+                /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("span", { className: "wl-world__n", children: [
                   "Etapa ",
                   et3.n
                 ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "wl-world__name", children: et3.name }),
-                /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "wl-world__bar", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("i", { style: { width: `${Math.round(fin / total * 100)}%` } }) }),
-                /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "wl-world__count", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "wl-world__name", children: et3.name }),
+                /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "wl-world__bar", children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("i", { style: { width: `${Math.round(fin / total * 100)}%` } }) }),
+                /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("span", { className: "wl-world__count", children: [
                   fin,
                   "/",
                   total
@@ -12865,55 +12919,55 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   var trofeo_default = "./assets/YO76RPIO.png";
 
   // src/screens/Mundos.tsx
-  var import_jsx_runtime28 = __toESM(require_jsx_runtime());
+  var import_jsx_runtime29 = __toESM(require_jsx_runtime());
   function Mundos({ progress }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "wl-screen", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("header", { className: "wl-pagehead", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("p", { className: "wl-eyebrow", children: "El curso entero" }),
-          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("h1", { className: "wl-h1", children: "Los 8 mundos" }),
-          /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("p", { className: "wl-sub", children: [
+    return /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { className: "wl-screen", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("header", { className: "wl-pagehead", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("p", { className: "wl-eyebrow", children: "El curso entero" }),
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("h1", { className: "wl-h1", children: "Los 8 mundos" }),
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("p", { className: "wl-sub", children: [
             TOTAL_SECTIONS.toLocaleString("es-ES"),
             " secciones de la A1 a la B2. Entra por donde quieras: tu progreso se guarda solo."
           ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("img", { className: "wl-pagehead__cat", src: trofeo_default, alt: "" })
+        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("img", { className: "wl-pagehead__cat", src: trofeo_default, alt: "" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "wl-mundos", children: INDEX.etapas.map((et3) => {
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("div", { className: "wl-mundos", children: INDEX.etapas.map((et3) => {
         let fin = 0;
         for (let i = 1; i <= et3.count; i++) if ((progress.p[`${et3.n}-${i}`] ?? 0) === 127) fin++;
         const pct = Math.round(fin / et3.count * 100);
         const current2 = progress.cur[0] === et3.n;
-        return /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(
+        return /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(
           "button",
           {
             type: "button",
             className: `wl-mundo${current2 ? " is-on" : ""}`,
             onClick: () => go2(`/mundo/${et3.n}`),
             children: [
-              /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "wl-mundo__top", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "wl-mundo__badge", children: et3.cefr }),
-                /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("span", { className: "wl-mundo__n", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { className: "wl-mundo__top", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", { className: "wl-mundo__badge", children: et3.cefr }),
+                /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("span", { className: "wl-mundo__n", children: [
                   "Etapa ",
                   et3.n
                 ] }),
-                current2 && /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "wl-mundo__now", children: "est\xE1s aqu\xED" })
+                current2 && /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", { className: "wl-mundo__now", children: "est\xE1s aqu\xED" })
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("h2", { className: "wl-mundo__name", children: et3.name }),
-              /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("p", { className: "wl-mundo__meta", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("h2", { className: "wl-mundo__name", children: et3.name }),
+              /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("p", { className: "wl-mundo__meta", children: [
                 et3.count,
                 " secciones \xB7 ",
                 et3.items.toLocaleString("es-ES"),
                 " audios con texto"
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "wl-bar", children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("i", { style: { width: `${pct}%` } }) }),
-              /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("p", { className: "wl-mundo__pct", children: fin === 0 ? "Sin empezar" : `${fin} hechas \xB7 ${pct} %` })
+              /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("div", { className: "wl-bar", children: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("i", { style: { width: `${pct}%` } }) }),
+              /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("p", { className: "wl-mundo__pct", children: fin === 0 ? "Sin empezar" : `${fin} hechas \xB7 ${pct} %` })
             ]
           },
           et3.n
         );
       }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("p", { className: "wl-footline", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("p", { className: "wl-footline", children: [
         completedSections(progress),
         " secciones completas \xB7 Score ",
         score(progress),
@@ -12943,16 +12997,16 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   var pensativo_default = "./assets/WE5KM6F5.png";
 
   // src/screens/Mundo.tsx
-  var import_jsx_runtime29 = __toESM(require_jsx_runtime());
+  var import_jsx_runtime30 = __toESM(require_jsx_runtime());
   function Mundo({ e: e2, progress }) {
     const meta = etapaMeta(e2);
     const { etapa, failed } = useEtapa(e2);
     if (failed)
-      return /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("div", { className: "wl-screen", children: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("p", { className: "wl-empty", children: "No he podido cargar esta etapa. Vuelve a entrar." }) });
+      return /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("div", { className: "wl-screen", children: /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("p", { className: "wl-empty", children: "No he podido cargar esta etapa. Vuelve a entrar." }) });
     if (!etapa)
-      return /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { className: "wl-screen wl-loading", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("img", { src: pensativo_default, alt: "" }),
-        /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("p", { children: [
+      return /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("div", { className: "wl-screen wl-loading", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("img", { src: pensativo_default, alt: "" }),
+        /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("p", { children: [
           "Cargando la etapa ",
           e2,
           "\u2026"
@@ -12960,40 +13014,50 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       ] });
     let fin = 0;
     for (const s of etapa.s) if (sectionDone(progress, e2, s.n)) fin++;
-    return /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { className: "wl-screen", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("header", { className: "wl-pagehead", children: /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("button", { type: "button", className: "wl-link", onClick: () => go2("/mundos"), children: "\u2190 Los mundos" }),
-        /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("p", { className: "wl-eyebrow", children: [
+    return /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("div", { className: "wl-screen", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("header", { className: "wl-pagehead", children: /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("div", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("button", { type: "button", className: "wl-link", onClick: () => go2("/mundos"), children: "\u2190 Los mundos" }),
+        /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("p", { className: "wl-eyebrow", children: [
           "Etapa ",
           e2,
           " \xB7 ",
           meta.cefr
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("h1", { className: "wl-h1", children: meta.name }),
-        /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("p", { className: "wl-sub", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("h1", { className: "wl-h1", children: meta.name }),
+        /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("p", { className: "wl-sub", children: [
           meta.count,
           " secciones \xB7 ",
           fin,
           " completas"
         ] })
       ] }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("div", { className: "wl-path", children: etapa.s.map((s, i) => {
+      /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("div", { className: "wl-unit", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("span", { className: "wl-unit__name", children: [
+          "Etapa ",
+          e2,
+          " \xB7 ",
+          meta.name
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("span", { className: "wl-unit__meta", children: meta.cefr })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("div", { className: "wl-path", children: etapa.s.map((s, i) => {
         const done = sectionDone(progress, e2, s.n);
         const started = (progress.p[`${e2}-${s.n}`] ?? 0) !== 0;
         const isCurrent = progress.cur[0] === e2 && progress.cur[1] === s.n;
         const offset = [0, 1, 2, 1][i % 4];
-        return /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { className: `wl-pathrow wl-pathrow--${offset}`, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
+        return /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("div", { className: `wl-pathrow wl-pathrow--${offset}`, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(
             "button",
             {
               type: "button",
               className: `wl-node${done ? " is-done" : ""}${started ? " is-started" : ""}${isCurrent ? " is-now" : ""}`,
               onClick: () => go2(`/seccion/${e2}/${s.n}`),
               "aria-label": `Secci\xF3n ${s.n}: ${s.t}`,
-              children: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", { children: done ? "\u2713" : s.n })
+              children: /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("span", { children: done ? "\u2713" : s.n })
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", { className: "wl-pathrow__title", children: s.t })
+          isCurrent ? /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("button", { type: "button", className: "wl-start", onClick: () => go2(`/seccion/${e2}/${s.n}`), children: "Empezar" }) : /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("span", { className: "wl-pathrow__title", children: s.t }),
+          isCurrent && /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("img", { className: "wl-path-cat", src: saludo_default, alt: "" })
         ] }, s.n);
       }) })
     ] });
@@ -13659,7 +13723,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   var aplauso_default = "./assets/SCR3JLCM.png";
 
   // src/screens/Seccion.tsx
-  var import_jsx_runtime30 = __toESM(require_jsx_runtime());
+  var import_jsx_runtime31 = __toESM(require_jsx_runtime());
   function Seccion({
     e: e2,
     s,
@@ -13669,28 +13733,28 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const meta = etapaMeta(e2);
     const { etapa, failed } = useEtapa(e2);
     const [playing, setPlaying] = (0, import_react33.useState)(null);
-    if (failed) return /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("p", { className: "wl-empty", children: "No he podido cargar esta secci\xF3n." });
+    if (failed) return /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("p", { className: "wl-empty", children: "No he podido cargar esta secci\xF3n." });
     if (!etapa)
-      return /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("div", { className: "wl-screen wl-loading", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("img", { src: pensativo_default, alt: "" }),
-        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("p", { children: "Cargando\u2026" })
+      return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "wl-screen wl-loading", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("img", { src: pensativo_default, alt: "" }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("p", { children: "Cargando\u2026" })
       ] });
     const section = etapa.s.find((x2) => x2.n === s);
-    if (!section) return /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("p", { className: "wl-empty", children: "Esa secci\xF3n no existe en esta etapa." });
+    if (!section) return /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("p", { className: "wl-empty", children: "Esa secci\xF3n no existe en esta etapa." });
     const done = sectionDone(progress, e2, s);
     const hear = (id2, text) => {
       setPlaying(id2);
       playClip(id2, text).then(() => setPlaying((cur) => cur === id2 ? null : cur));
     };
-    return /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("div", { className: "wl-screen", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("button", { type: "button", className: "wl-link", onClick: () => go2(`/mundo/${e2}`), children: [
+    return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "wl-screen", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("button", { type: "button", className: "wl-link", onClick: () => go2(`/mundo/${e2}`), children: [
         "\u2190 Etapa ",
         e2,
         " \xB7 ",
         meta.name
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("header", { className: "wl-sechead", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("p", { className: "wl-eyebrow", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("header", { className: "wl-sechead", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("p", { className: "wl-eyebrow", children: [
           "Secci\xF3n ",
           s,
           " de ",
@@ -13698,59 +13762,59 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           " \xB7 ",
           meta.cefr
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("h1", { className: "wl-h1", children: section.t }),
-        done && /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("p", { className: "wl-done-tag", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("img", { src: aplauso_default, alt: "" }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("h1", { className: "wl-h1", children: section.t }),
+        done && /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("p", { className: "wl-done-tag", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("img", { src: aplauso_default, alt: "" }),
           " Secci\xF3n completada"
         ] })
       ] }),
-      section.v.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("section", { className: "wl-block", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("h2", { className: "wl-h2", children: "Palabras de esta secci\xF3n" }),
-        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("p", { className: "wl-sub", children: "Toca una y la oyes con la voz del curso." }),
-        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("div", { className: "wl-chips-wrap", children: section.v.map(([text, id2]) => /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(
+      section.v.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("section", { className: "wl-block", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("h2", { className: "wl-h2", children: "Palabras de esta secci\xF3n" }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("p", { className: "wl-sub", children: "Toca una y la oyes con la voz del curso." }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("div", { className: "wl-chips-wrap", children: section.v.map(([text, id2]) => /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(
           "button",
           {
             type: "button",
             className: `wl-word${playing === id2 ? " is-playing" : ""}`,
             onClick: () => hear(id2, text),
             children: [
-              /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("span", { className: "wl-word__en", children: text }),
-              es2(text) && /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("span", { className: "wl-word__es", children: es2(text) }),
-              /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("span", { className: "wl-word__ico", children: "\u{1F50A}" })
+              /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { className: "wl-word__en", children: text }),
+              es2(text) && /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { className: "wl-word__es", children: es2(text) }),
+              /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { className: "wl-word__ico", children: "\u{1F50A}" })
             ]
           },
           id2
         )) })
       ] }),
-      (section.vb.length > 0 || section.vf.length > 0) && /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("section", { className: "wl-block", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("h2", { className: "wl-h2", children: "Verbos y formas" }),
-        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("div", { className: "wl-chips-wrap", children: [...section.vb, ...section.vf].map(([text, id2]) => /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("button", { type: "button", className: "wl-word wl-word--sm", onClick: () => hear(id2, text), children: [
-          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("span", { className: "wl-word__en", children: text }),
-          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("span", { className: "wl-word__ico", children: "\u{1F50A}" })
+      (section.vb.length > 0 || section.vf.length > 0) && /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("section", { className: "wl-block", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("h2", { className: "wl-h2", children: "Verbos y formas" }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("div", { className: "wl-chips-wrap", children: [...section.vb, ...section.vf].map(([text, id2]) => /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("button", { type: "button", className: "wl-word wl-word--sm", onClick: () => hear(id2, text), children: [
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { className: "wl-word__en", children: text }),
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { className: "wl-word__ico", children: "\u{1F50A}" })
         ] }, id2)) })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("section", { className: "wl-block", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("h2", { className: "wl-h2", children: "Las siete pr\xE1cticas" }),
-        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("div", { className: "wl-practices", children: PRACTICES.map((p) => {
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("section", { className: "wl-block", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("h2", { className: "wl-h2", children: "Las siete pr\xE1cticas" }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("div", { className: "wl-practices", children: PRACTICES.map((p) => {
           const finished = practiceDone(progress, e2, s, p.id);
-          return /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(
+          return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(
             "button",
             {
               type: "button",
               className: `wl-practice${finished ? " is-done" : ""}`,
               onClick: () => p.id === "historias" ? go2(`/historia/${e2}/${s}`) : p.id === "radio" ? go2(`/radio/${e2}/${s}`) : go2(`/practica/${e2}/${s}/${p.id}`),
               children: [
-                /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("span", { className: "wl-practice__icon", children: finished ? "\u2713" : p.icon }),
-                /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("span", { className: "wl-practice__name", children: p.name }),
-                /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("span", { className: "wl-practice__note", children: p.note })
+                /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { className: "wl-practice__icon", children: finished ? "\u2713" : /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Icon, { name: p.icon }) }),
+                /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { className: "wl-practice__name", children: p.name }),
+                /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { className: "wl-practice__note", children: p.note })
               ]
             },
             p.id
           );
         }) })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("div", { className: "wl-secfoot", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "wl-secfoot", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(
           "button",
           {
             type: "button",
@@ -13760,7 +13824,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             children: "Anterior"
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(
           "button",
           {
             type: "button",
@@ -13933,7 +13997,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   var risa_default = "./assets/NWMHM6E2.png";
 
   // src/screens/Runner.tsx
-  var import_jsx_runtime31 = __toESM(require_jsx_runtime());
+  var import_jsx_runtime32 = __toESM(require_jsx_runtime());
   var TITLES = {
     lecciones: "Lecciones nuevas",
     conversacion: "Conversaci\xF3n",
@@ -13988,11 +14052,11 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       return () => window.clearTimeout(id2);
     }, [i, exs]);
     (0, import_react34.useEffect)(() => () => stopAudio(), []);
-    if (failed) return /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("p", { className: "wl-empty", children: "No he podido cargar esta pr\xE1ctica." });
+    if (failed) return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "wl-empty", children: "No he podido cargar esta pr\xE1ctica." });
     if (!exs || !ex)
-      return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "wl-screen wl-loading", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("img", { src: pensativo_default, alt: "" }),
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("p", { children: "Preparando la pr\xE1ctica\u2026" })
+      return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "wl-screen wl-loading", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("img", { src: pensativo_default, alt: "" }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { children: "Preparando la pr\xE1ctica\u2026" })
       ] });
     const finish = (okCount) => {
       setFinished(true);
@@ -14015,10 +14079,10 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     if (finished) {
       const pct = Math.round(right / Math.max(1, total) * 100);
       const passed = p === "test" ? pct >= 80 : true;
-      return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "wl-screen wl-result", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("img", { src: passed ? celebracion_default : triste_default, alt: "", className: "wl-result__cat" }),
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("h1", { className: "wl-h1", children: passed ? "\xA1Pr\xE1ctica terminada!" : "Casi" }),
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("p", { className: "wl-sub", children: [
+      return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "wl-screen wl-result", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("img", { src: passed ? celebracion_default : triste_default, alt: "", className: "wl-result__cat" }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h1", { className: "wl-h1", children: passed ? "\xA1Pr\xE1ctica terminada!" : "Casi" }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("p", { className: "wl-sub", children: [
           right,
           " de ",
           total,
@@ -14026,10 +14090,10 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           pct,
           " %"
         ] }),
-        p === "test" && /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("p", { className: `wl-tag${passed ? " is-ok" : " is-bad"}`, children: passed ? "Test aprobado" : "El test pide un 80 %: repite la secci\xF3n y vuelve" }),
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "wl-result__actions", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("button", { type: "button", className: "wl-btn wl-btn--primary", onClick: () => go2(`/seccion/${e2}/${s}`), children: "Volver a la secci\xF3n" }),
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(
+        p === "test" && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: `wl-tag${passed ? " is-ok" : " is-bad"}`, children: passed ? "Test aprobado" : "El test pide un 80 %: repite la secci\xF3n y vuelve" }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "wl-result__actions", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "wl-btn wl-btn--primary", onClick: () => go2(`/seccion/${e2}/${s}`), children: "Volver a la secci\xF3n" }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
             "button",
             {
               type: "button",
@@ -14053,17 +14117,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       else if (ex.kind === "fill") void playItem({ id: ex.id, text: ex.full });
       else if (ex.kind === "es2en") void playItem({ id: ex.id, text: ex.answer });
     };
-    return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "wl-screen wl-runner", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "wl-runhead", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("button", { type: "button", className: "wl-close", onClick: () => go2(`/seccion/${e2}/${s}`), "aria-label": "Salir", children: "\u2715" }),
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("div", { className: "wl-runbar", children: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("i", { style: { width: `${i / total * 100}%` } }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("span", { className: "wl-runcount", children: [
+    return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "wl-screen wl-runner", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "wl-runhead", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "wl-close", onClick: () => go2(`/seccion/${e2}/${s}`), "aria-label": "Salir", children: "\u2715" }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "wl-runbar", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("i", { style: { width: `${i / total * 100}%` } }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "wl-runcount", children: [
           i + 1,
           "/",
           total
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("p", { className: "wl-eyebrow", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("p", { className: "wl-eyebrow", children: [
         TITLES[p] ?? "Pr\xE1ctica",
         " \xB7 Etapa ",
         e2,
@@ -14072,16 +14136,16 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         " \xB7 ",
         meta.cefr
       ] }),
-      ex.kind === "intro" && /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "wl-ex", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("h2", { className: "wl-h1 wl-ex__big", children: ex.text }),
-        ex.es && /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("p", { className: "wl-ex__es", children: ex.es }),
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("button", { type: "button", className: "wl-speaker", onClick: hear, "aria-label": "O\xEDr", children: "\u{1F50A}" }),
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("button", { type: "button", className: "wl-btn wl-btn--primary", onClick: next, children: "Continuar" })
+      ex.kind === "intro" && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "wl-ex", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h2", { className: "wl-h1 wl-ex__big", children: ex.text }),
+        ex.es && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "wl-ex__es", children: ex.es }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "wl-speaker", onClick: hear, "aria-label": "O\xEDr", children: "\u{1F50A}" }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "wl-btn wl-btn--primary", onClick: next, children: "Continuar" })
       ] }),
-      ex.kind === "listen" && /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "wl-ex", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("h2", { className: "wl-h2", children: "\xBFQu\xE9 has o\xEDdo?" }),
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("button", { type: "button", className: "wl-speaker wl-speaker--big", onClick: hear, "aria-label": "Repetir audio", children: "\u{1F50A}" }),
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("div", { className: "wl-options", children: ex.options.map((opt) => /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(
+      ex.kind === "listen" && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "wl-ex", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h2", { className: "wl-h2", children: "\xBFQu\xE9 has o\xEDdo?" }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "wl-speaker wl-speaker--big", onClick: hear, "aria-label": "Repetir audio", children: "\u{1F50A}" }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "wl-options", children: ex.options.map((opt) => /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
           "button",
           {
             type: "button",
@@ -14092,7 +14156,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           },
           opt
         )) }),
-        !feedback && /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(
+        !feedback && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
           "button",
           {
             type: "button",
@@ -14103,10 +14167,10 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           }
         )
       ] }),
-      ex.kind === "es2en" && /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "wl-ex", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("h2", { className: "wl-h2", children: "Escribe esto en ingl\xE9s" }),
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("p", { className: "wl-prompt", children: ex.es }),
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(
+      ex.kind === "es2en" && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "wl-ex", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h2", { className: "wl-h2", children: "Escribe esto en ingl\xE9s" }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "wl-prompt", children: ex.es }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
           "input",
           {
             className: "wl-input",
@@ -14122,8 +14186,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             spellCheck: false
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("button", { type: "button", className: "wl-btn wl-btn--ghost", onClick: hear, children: "\u{1F50A} Escuchar la respuesta" }),
-        !feedback && /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "wl-btn wl-btn--ghost", onClick: hear, children: "\u{1F50A} Escuchar la respuesta" }),
+        !feedback && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
           "button",
           {
             type: "button",
@@ -14134,10 +14198,10 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           }
         )
       ] }),
-      ex.kind === "dictation" && /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "wl-ex", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("h2", { className: "wl-h2", children: "Escribe lo que oyes" }),
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("button", { type: "button", className: "wl-speaker wl-speaker--big", onClick: hear, "aria-label": "Repetir audio", children: "\u{1F50A}" }),
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(
+      ex.kind === "dictation" && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "wl-ex", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h2", { className: "wl-h2", children: "Escribe lo que oyes" }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "wl-speaker wl-speaker--big", onClick: hear, "aria-label": "Repetir audio", children: "\u{1F50A}" }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
           "input",
           {
             className: "wl-input",
@@ -14153,7 +14217,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             spellCheck: false
           }
         ),
-        !feedback && /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(
+        !feedback && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
           "button",
           {
             type: "button",
@@ -14164,12 +14228,12 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           }
         )
       ] }),
-      ex.kind === "order" && /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "wl-ex", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("h2", { className: "wl-h2", children: "Ordena la frase" }),
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("button", { type: "button", className: "wl-speaker", onClick: hear, "aria-label": "O\xEDr la frase", children: "\u{1F50A}" }),
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "wl-built", children: [
-          built.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { className: "wl-built__hint", children: "Toca las palabras en orden" }),
-          built.map((w2, idx) => /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(
+      ex.kind === "order" && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "wl-ex", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h2", { className: "wl-h2", children: "Ordena la frase" }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "wl-speaker", onClick: hear, "aria-label": "O\xEDr la frase", children: "\u{1F50A}" }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "wl-built", children: [
+          built.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "wl-built__hint", children: "Toca las palabras en orden" }),
+          built.map((w2, idx) => /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
             "button",
             {
               type: "button",
@@ -14184,7 +14248,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             `${w2}-${idx}`
           ))
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("div", { className: "wl-pool", children: pool.map((w2, idx) => /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "wl-pool", children: pool.map((w2, idx) => /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
           "button",
           {
             type: "button",
@@ -14198,7 +14262,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           },
           `${w2}-${idx}`
         )) }),
-        !feedback && /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(
+        !feedback && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
           "button",
           {
             type: "button",
@@ -14209,17 +14273,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           }
         )
       ] }),
-      ex.kind === "fill" && /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "wl-ex", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("h2", { className: "wl-h2", children: "Completa la frase" }),
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("button", { type: "button", className: "wl-speaker", onClick: hear, "aria-label": "O\xEDr la frase", children: "\u{1F50A}" }),
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("p", { className: "wl-prompt wl-prompt--sentence", children: [
+      ex.kind === "fill" && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "wl-ex", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h2", { className: "wl-h2", children: "Completa la frase" }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "wl-speaker", onClick: hear, "aria-label": "O\xEDr la frase", children: "\u{1F50A}" }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("p", { className: "wl-prompt wl-prompt--sentence", children: [
           ex.before,
           " ",
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { className: "wl-blank", children: picked ?? "_____" }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "wl-blank", children: picked ?? "_____" }),
           " ",
           ex.after
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("div", { className: "wl-options wl-options--grid", children: ex.options.map((opt) => /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "wl-options wl-options--grid", children: ex.options.map((opt) => /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
           "button",
           {
             type: "button",
@@ -14230,7 +14294,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           },
           opt
         )) }),
-        !feedback && /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(
+        !feedback && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
           "button",
           {
             type: "button",
@@ -14241,12 +14305,12 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           }
         )
       ] }),
-      ex.kind === "match" && /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "wl-ex", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("h2", { className: "wl-h2", children: "Empareja cada audio con su texto" }),
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "wl-match", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("div", { className: "wl-match__col", children: ex.pairs.map((pair) => {
+      ex.kind === "match" && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "wl-ex", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h2", { className: "wl-h2", children: "Empareja cada audio con su texto" }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "wl-match", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "wl-match__col", children: ex.pairs.map((pair) => {
             const ok = matchState.done.includes(pair.id);
-            return /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(
+            return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
               "button",
               {
                 type: "button",
@@ -14260,9 +14324,9 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
               `a-${pair.id}`
             );
           }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("div", { className: "wl-match__col", children: shuffle(ex.pairs).map((pair) => {
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "wl-match__col", children: shuffle(ex.pairs).map((pair) => {
             const ok = matchState.done.includes(pair.id);
-            return /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(
+            return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
               "button",
               {
                 type: "button",
@@ -14286,22 +14350,22 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           }) })
         ] })
       ] }),
-      ex.kind === "speak" && /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "wl-ex", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("h2", { className: "wl-h2", children: "Dilo en voz alta" }),
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("p", { className: "wl-prompt wl-prompt--sentence", children: ex.text }),
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("button", { type: "button", className: "wl-speaker wl-speaker--big", onClick: () => playItem({ id: ex.id, text: ex.text }), children: "\u{1F50A}" }),
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("button", { type: "button", className: "wl-btn wl-btn--ghost", onClick: () => void speak(ex.text, 0.8), children: "Escuchar despacio" }),
-        !feedback && /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("button", { type: "button", className: "wl-btn wl-btn--primary", onClick: () => check(true, ex.text), children: "Lo he dicho" })
+      ex.kind === "speak" && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "wl-ex", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h2", { className: "wl-h2", children: "Dilo en voz alta" }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "wl-prompt wl-prompt--sentence", children: ex.text }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "wl-speaker wl-speaker--big", onClick: () => playItem({ id: ex.id, text: ex.text }), children: "\u{1F50A}" }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "wl-btn wl-btn--ghost", onClick: () => void speak(ex.text, 0.8), children: "Escuchar despacio" }),
+        !feedback && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "wl-btn wl-btn--primary", onClick: () => check(true, ex.text), children: "Lo he dicho" })
       ] }),
-      feedback && /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { ref: panel, className: `wl-feedback${feedback.ok ? " is-ok" : " is-bad"}`, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "wl-feedback__head", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("img", { src: feedback.ok ? risa_default : triste_default, alt: "" }),
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("b", { children: feedback.ok ? "\xA1Bien!" : "No era eso" })
+      feedback && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { ref: panel, className: `wl-feedback${feedback.ok ? " is-ok" : " is-bad"}`, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "wl-feedback__head", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("img", { src: feedback.ok ? risa_default : triste_default, alt: "" }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("b", { children: feedback.ok ? "\xA1Bien!" : "No era eso" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("p", { children: feedback.ok ? "Sigue as\xED." : `La respuesta: ${feedback.right}` }),
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("button", { type: "button", className: "wl-btn wl-btn--primary", onClick: next, children: "Continuar" })
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { children: feedback.ok ? "Sigue as\xED." : `La respuesta: ${feedback.right}` }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "wl-btn wl-btn--primary", onClick: next, children: "Continuar" })
       ] }),
-      ex.kind !== "intro" && !feedback && ex.kind !== "match" && /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("button", { type: "button", className: "wl-skip", onClick: () => check(false, describe(ex), describe(ex)), children: "No lo s\xE9" })
+      ex.kind !== "intro" && !feedback && ex.kind !== "match" && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "wl-skip", onClick: () => check(false, describe(ex), describe(ex)), children: "No lo s\xE9" })
     ] });
   }
   function describe(ex) {
@@ -14328,7 +14392,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   var lectura_default = "./assets/BXEFSWI6.png";
 
   // src/screens/Historia.tsx
-  var import_jsx_runtime32 = __toESM(require_jsx_runtime());
+  var import_jsx_runtime33 = __toESM(require_jsx_runtime());
   function Historia({
     e: e2,
     s,
@@ -14344,16 +14408,16 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const story = section?.st ?? null;
     const words = story ? story[0].split(/\s+/) : [];
     (0, import_react35.useEffect)(() => () => stopAudio(), []);
-    if (failed) return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "wl-empty", children: "No he podido cargar la historia." });
+    if (failed) return /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { className: "wl-empty", children: "No he podido cargar la historia." });
     if (!etapa || !section)
-      return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "wl-screen wl-loading", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("img", { src: pensativo_default, alt: "" }),
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { children: "Cargando la historia\u2026" })
+      return /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "wl-screen wl-loading", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("img", { src: pensativo_default, alt: "" }),
+        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { children: "Cargando la historia\u2026" })
       ] });
     if (!story)
-      return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "wl-screen", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "wl-link", onClick: () => go2(`/seccion/${e2}/${s}`), children: "\u2190 Volver" }),
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "wl-empty", children: "Esta secci\xF3n todav\xEDa no tiene historia grabada." })
+      return /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "wl-screen", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("button", { type: "button", className: "wl-link", onClick: () => go2(`/seccion/${e2}/${s}`), children: "\u2190 Volver" }),
+        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { className: "wl-empty", children: "Esta secci\xF3n todav\xEDa no tiene historia grabada." })
       ] });
     const meta = etapaMeta(e2);
     const readPos = Math.floor(frac * words.length);
@@ -14374,24 +14438,24 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       await playWord(word);
       setTapped(null);
     };
-    return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "wl-screen", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", className: "wl-link", onClick: () => go2(`/seccion/${e2}/${s}`), children: [
+    return /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "wl-screen", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("button", { type: "button", className: "wl-link", onClick: () => go2(`/seccion/${e2}/${s}`), children: [
         "\u2190 Secci\xF3n ",
         s
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("header", { className: "wl-pagehead", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("p", { className: "wl-eyebrow", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("header", { className: "wl-pagehead", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("p", { className: "wl-eyebrow", children: [
             "Historia \xB7 Etapa ",
             e2,
             " \xB7 ",
             meta.cefr
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h1", { className: "wl-h1", children: "Lee y escucha" })
+          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("h1", { className: "wl-h1", children: "Lee y escucha" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("img", { className: "wl-pagehead__cat", src: lectura_default, alt: "" })
+        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("img", { className: "wl-pagehead__cat", src: lectura_default, alt: "" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("article", { className: "wl-story", children: words.map((w2, idx) => /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("article", { className: "wl-story", children: words.map((w2, idx) => /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(
         "button",
         {
           type: "button",
@@ -14401,9 +14465,9 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         },
         idx
       )) }),
-      /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "wl-story__actions", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "wl-btn wl-btn--primary", onClick: read, disabled: playing, children: playing ? "Leyendo\u2026" : "\u25B6 Escuchar la historia" }),
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "wl-story__actions", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("button", { type: "button", className: "wl-btn wl-btn--primary", onClick: read, disabled: playing, children: playing ? "Leyendo\u2026" : "\u25B6 Escuchar la historia" }),
+        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(
           "button",
           {
             type: "button",
@@ -14416,7 +14480,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           }
         )
       ] }),
-      !marked ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
+      !marked ? /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(
         "button",
         {
           type: "button",
@@ -14427,7 +14491,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           },
           children: "Historia le\xEDda"
         }
-      ) : /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "wl-done-tag", children: "\u2713 Historia hecha" })
+      ) : /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { className: "wl-done-tag", children: "\u2713 Historia hecha" })
     ] });
   }
 
@@ -14438,7 +14502,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   var auriculares_default = "./assets/JICBAMKN.png";
 
   // src/screens/Radio.tsx
-  var import_jsx_runtime33 = __toESM(require_jsx_runtime());
+  var import_jsx_runtime34 = __toESM(require_jsx_runtime());
   function Radio({
     e: e2,
     s,
@@ -14453,16 +14517,16 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const radio = section?.rd ?? null;
     const lines = radio ? splitLines(radio[0]) : [];
     (0, import_react36.useEffect)(() => () => stopAudio(), []);
-    if (failed) return /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { className: "wl-empty", children: "No he podido cargar la radio." });
+    if (failed) return /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("p", { className: "wl-empty", children: "No he podido cargar la radio." });
     if (!etapa || !section)
-      return /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "wl-screen wl-loading", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("img", { src: pensativo_default, alt: "" }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { children: "Sintonizando\u2026" })
+      return /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "wl-screen wl-loading", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("img", { src: pensativo_default, alt: "" }),
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("p", { children: "Sintonizando\u2026" })
       ] });
     if (!radio)
-      return /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "wl-screen", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("button", { type: "button", className: "wl-link", onClick: () => go2(`/seccion/${e2}/${s}`), children: "\u2190 Volver" }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { className: "wl-empty", children: "Esta secci\xF3n todav\xEDa no tiene programa de radio." })
+      return /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "wl-screen", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("button", { type: "button", className: "wl-link", onClick: () => go2(`/seccion/${e2}/${s}`), children: "\u2190 Volver" }),
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("p", { className: "wl-empty", children: "Esta secci\xF3n todav\xEDa no tiene programa de radio." })
       ] });
     const meta = etapaMeta(e2);
     const activeLine = Math.min(lines.length - 1, Math.floor(frac * lines.length));
@@ -14475,17 +14539,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       stop.current();
       setPlaying(false);
     };
-    return /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "wl-screen", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("button", { type: "button", className: "wl-link", onClick: () => go2(`/seccion/${e2}/${s}`), children: [
+    return /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "wl-screen", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("button", { type: "button", className: "wl-link", onClick: () => go2(`/seccion/${e2}/${s}`), children: [
         "\u2190 Secci\xF3n ",
         s
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("section", { className: "wl-studio", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("img", { className: "wl-studio__cat", src: auriculares_default, alt: "Wylingo en el estudio" }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "wl-studio__mic", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: playing ? "is-live" : "" }),
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("b", { children: "WyLingo Radio" }),
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("em", { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("section", { className: "wl-studio", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("img", { className: "wl-studio__cat", src: auriculares_default, alt: "Wylingo en el estudio" }),
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "wl-studio__mic", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: playing ? "is-live" : "" }),
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("b", { children: "WyLingo Radio" }),
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("em", { children: [
             "Etapa ",
             e2,
             " \xB7 ",
@@ -14494,7 +14558,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             s
           ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("div", { className: "wl-studio__wave", children: Array.from({ length: 28 }).map((_2, i) => /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("div", { className: "wl-studio__wave", children: Array.from({ length: 28 }).map((_2, i) => /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(
           "i",
           {
             style: {
@@ -14503,13 +14567,13 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           },
           i
         )) }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("button", { type: "button", className: "wl-btn wl-btn--primary", onClick: playing ? halt : start, children: playing ? "\u23F8 Pausar" : "\u25B6 Escuchar" })
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("button", { type: "button", className: "wl-btn wl-btn--primary", onClick: playing ? halt : start, children: playing ? "\u23F8 Pausar" : "\u25B6 Escuchar" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("section", { className: "wl-block", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("h2", { className: "wl-h2", children: "Lo que dicen" }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("div", { className: "wl-transcript", children: lines.map((line, i) => /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { className: playing && i === activeLine ? "is-now" : i < activeLine ? "is-read" : "", children: line }, i)) })
+      /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("section", { className: "wl-block", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("h2", { className: "wl-h2", children: "Lo que dicen" }),
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("div", { className: "wl-transcript", children: lines.map((line, i) => /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("p", { className: playing && i === activeLine ? "is-now" : i < activeLine ? "is-read" : "", children: line }, i)) })
       ] }),
-      !marked ? /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(
+      !marked ? /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(
         "button",
         {
           type: "button",
@@ -14520,7 +14584,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           },
           children: "Programa escuchado"
         }
-      ) : /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { className: "wl-done-tag", children: "\u2713 Radio hecha" })
+      ) : /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("p", { className: "wl-done-tag", children: "\u2713 Radio hecha" })
     ] });
   }
   function splitLines(text) {
@@ -14548,7 +14612,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   var idea_default = "./assets/SY76CCLO.png";
 
   // src/screens/Perfil.tsx
-  var import_jsx_runtime34 = __toESM(require_jsx_runtime());
+  var import_jsx_runtime35 = __toESM(require_jsx_runtime());
   function Perfil({
     progress,
     reset,
@@ -14556,46 +14620,46 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   }) {
     const [confirming, setConfirming] = (0, import_react37.useState)(false);
     const done = completedSections(progress);
-    return /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "wl-screen", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("header", { className: "wl-profile", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("img", { className: "wl-profile__avatar", src: progress.god ? idea_default : saludo_default, alt: "Tu avatar" }),
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("h1", { className: "wl-h1", children: "Yitxhak" }),
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("p", { className: "wl-profile__handle", children: "@yitxhak" }),
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("p", { className: "wl-profile__since", children: "Aprendiendo ingl\xE9s desde el principio, a su manera." })
+    return /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "wl-screen", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("header", { className: "wl-profile", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("img", { className: "wl-profile__avatar", src: progress.god ? idea_default : saludo_default, alt: "Tu avatar" }),
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("h1", { className: "wl-h1", children: "Yitxhak" }),
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("p", { className: "wl-profile__handle", children: "@yitxhak" }),
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("p", { className: "wl-profile__since", children: "Aprendiendo ingl\xE9s desde el principio, a su manera." })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("section", { className: "wl-grid", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "wl-stat", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("b", { children: progress.streak }),
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { children: "d\xEDas de racha" })
+      /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("section", { className: "wl-grid", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "wl-stat", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("b", { children: progress.streak }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("span", { children: "d\xEDas de racha" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "wl-stat", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("b", { children: progress.god ? "\u221E" : progress.gems }),
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { children: "gemas" })
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "wl-stat", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("b", { children: progress.god ? "\u221E" : progress.gems }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("span", { children: "gemas" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "wl-stat", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("b", { children: progress.xp }),
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { children: "experiencia" })
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "wl-stat", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("b", { children: progress.xp }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("span", { children: "experiencia" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "wl-stat", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("b", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "wl-stat", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("b", { children: [
             score(progress),
-            /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("em", { children: "/129" })
+            /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("em", { children: "/129" })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { children: "Score" })
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("span", { children: "Score" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "wl-stat", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("b", { children: done }),
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { children: "secciones" })
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "wl-stat", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("b", { children: done }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("span", { children: "secciones" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "wl-stat", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("b", { children: TOTAL_SECTIONS.toLocaleString("es-ES") }),
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { children: "en el curso" })
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "wl-stat", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("b", { children: TOTAL_SECTIONS.toLocaleString("es-ES") }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("span", { children: "en el curso" })
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("section", { className: "wl-block", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("h2", { className: "wl-h2", children: "Modo 100 \xD7 100" }),
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("p", { className: "wl-sub", children: "Todo al m\xE1ximo y sin l\xEDmites, para probar la app sin esperas. Se enciende tocando cinco veces el gatito de arriba." }),
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("section", { className: "wl-block", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("h2", { className: "wl-h2", children: "Modo 100 \xD7 100" }),
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("p", { className: "wl-sub", children: "Todo al m\xE1ximo y sin l\xEDmites, para probar la app sin esperas. Se enciende tocando cinco veces el gatito de arriba." }),
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(
           "button",
           {
             type: "button",
@@ -14605,24 +14669,24 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           }
         )
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("section", { className: "wl-block", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("h2", { className: "wl-h2", children: "El curso" }),
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("div", { className: "wl-list", children: INDEX.etapas.map((et3) => /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("button", { type: "button", className: "wl-listrow", onClick: () => go2(`/mundo/${et3.n}`), children: [
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "wl-listrow__badge", children: et3.cefr }),
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("span", { className: "wl-listrow__name", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("section", { className: "wl-block", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("h2", { className: "wl-h2", children: "El curso" }),
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("div", { className: "wl-list", children: INDEX.etapas.map((et3) => /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("button", { type: "button", className: "wl-listrow", onClick: () => go2(`/mundo/${et3.n}`), children: [
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("span", { className: "wl-listrow__badge", children: et3.cefr }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("span", { className: "wl-listrow__name", children: [
             "Etapa ",
             et3.n,
             " \xB7 ",
             et3.name
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { className: "wl-listrow__count", children: et3.count })
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("span", { className: "wl-listrow__count", children: et3.count })
         ] }, et3.n)) })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("section", { className: "wl-block", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("h2", { className: "wl-h2", children: "Empezar de cero" }),
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("p", { className: "wl-sub", children: "Borra tu progreso en este dispositivo. Las secciones vuelven a estar vac\xEDas." }),
-        confirming ? /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "wl-confirm", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("section", { className: "wl-block", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("h2", { className: "wl-h2", children: "Empezar de cero" }),
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("p", { className: "wl-sub", children: "Borra tu progreso en este dispositivo. Las secciones vuelven a estar vac\xEDas." }),
+        confirming ? /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "wl-confirm", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(
             "button",
             {
               type: "button",
@@ -14634,15 +14698,15 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
               children: "S\xED, b\xF3rralo"
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("button", { type: "button", className: "wl-btn wl-btn--ghost", onClick: () => setConfirming(false), children: "Mejor no" })
-        ] }) : /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("button", { type: "button", className: "wl-btn wl-btn--ghost", onClick: () => setConfirming(true), children: "Borrar progreso" })
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("button", { type: "button", className: "wl-btn wl-btn--ghost", onClick: () => setConfirming(false), children: "Mejor no" })
+        ] }) : /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("button", { type: "button", className: "wl-btn wl-btn--ghost", onClick: () => setConfirming(true), children: "Borrar progreso" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("p", { className: "wl-footline", children: "WyLingo web 1.0.0 \xB7 1.005 secciones \xB7 22.394 audios del curso \xB7 Hecho por Yax y Yitxhak" })
+      /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("p", { className: "wl-footline", children: "WyLingo web 1.3.0 \xB7 1.005 secciones \xB7 22.394 audios del curso \xB7 Hecho por Yax y Yitxhak" })
     ] });
   }
 
   // src/App.tsx
-  var import_jsx_runtime35 = __toESM(require_jsx_runtime());
+  var import_jsx_runtime36 = __toESM(require_jsx_runtime());
   function TopBar({ progress, onSecret }) {
     const taps = (0, import_react38.useRef)([]);
     const logo = () => {
@@ -14653,28 +14717,28 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         onSecret();
       }
     };
-    return /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("header", { className: "wl-top", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("button", { type: "button", className: "wl-brand", onClick: logo, "aria-label": "WyLingo", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("img", { src: saludo_default, alt: "" }),
-        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("span", { children: "WyLingo" })
+    return /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("header", { className: "wl-top", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("button", { type: "button", className: "wl-brand", onClick: logo, "aria-label": "WyLingo", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("img", { src: saludo_default, alt: "" }),
+        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("span", { children: "WyLingo" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "wl-chips", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("span", { className: "wl-chip", title: "Racha de d\xEDas", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("div", { className: "wl-chips", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("span", { className: "wl-chip", title: "Racha de d\xEDas", children: [
           "\u{1F525} ",
           progress.streak
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("span", { className: "wl-chip", title: "Gemas", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("span", { className: "wl-chip", title: "Gemas", children: [
           "\u{1F48E} ",
           progress.god ? "\u221E" : progress.gems
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("span", { className: "wl-chip", title: "Energ\xEDa", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("span", { className: "wl-chip", title: "Energ\xEDa", children: [
           "\u26A1 ",
           progress.god ? "\u221E" : progress.energy
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("span", { className: "wl-chip wl-chip--score", title: "Score del curso", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("span", { className: "wl-chip wl-chip--score", title: "Score del curso", children: [
           "\u{1F3C6} ",
           score(progress),
-          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("em", { children: "/129" })
+          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("em", { children: "/129" })
         ] })
       ] })
     ] });
@@ -14685,7 +14749,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       { id: "mundos", label: "Mundos", path: "/mundos" },
       { id: "perfil", label: "Perfil", path: "/perfil" }
     ];
-    return /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("nav", { className: "wl-nav", "aria-label": "Secciones de WyLingo", children: tabs.map((t) => /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("nav", { className: "wl-nav", "aria-label": "Secciones de WyLingo", children: tabs.map((t) => /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(
       "button",
       {
         type: "button",
@@ -14705,12 +14769,12 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       root.current?.scrollIntoView({ block: "start", behavior: "auto" });
     }, [route]);
     let body = null;
-    if (route.screen === "home") body = /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(Home, { progress });
-    else if (route.screen === "mundos") body = /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(Mundos, { progress });
-    else if (route.screen === "perfil") body = /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(Perfil, { progress, reset: prog.reset, setGod: prog.setGod });
-    else if (route.screen === "mundo") body = /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(Mundo, { e: route.e, progress });
+    if (route.screen === "home") body = /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(Home, { progress });
+    else if (route.screen === "mundos") body = /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(Mundos, { progress });
+    else if (route.screen === "perfil") body = /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(Perfil, { progress, reset: prog.reset, setGod: prog.setGod });
+    else if (route.screen === "mundo") body = /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(Mundo, { e: route.e, progress });
     else if (route.screen === "seccion")
-      body = /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(
+      body = /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(
         Seccion,
         {
           e: route.e,
@@ -14720,27 +14784,27 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         }
       );
     else if (route.screen === "practica")
-      body = /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(Runner, { e: route.e, s: route.s, p: route.p, progress, onFinish: prog.finishPractice });
-    else if (route.screen === "historia") body = /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(Historia, { e: route.e, s: route.s, onFinish: prog.finishPractice });
-    else if (route.screen === "radio") body = /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(Radio, { e: route.e, s: route.s, onFinish: prog.finishPractice });
+      body = /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(Runner, { e: route.e, s: route.s, p: route.p, progress, onFinish: prog.finishPractice });
+    else if (route.screen === "historia") body = /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(Historia, { e: route.e, s: route.s, onFinish: prog.finishPractice });
+    else if (route.screen === "radio") body = /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(Radio, { e: route.e, s: route.s, onFinish: prog.finishPractice });
     const total = INDEX.etapas.reduce((a, e2) => a + e2.count, 0);
     const focus = route.screen === "practica";
-    return /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: `wl-app${focus ? " is-focus" : ""}`, ref: root, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(TopBar, { progress, onSecret: () => prog.setGod(!progress.god) }),
-      /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("main", { className: "wl-main", children: body }),
-      !focus && /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(import_jsx_runtime35.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("footer", { className: "wl-foot", children: /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("span", { children: [
+    return /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("div", { className: `wl-app${focus ? " is-focus" : ""}`, ref: root, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(TopBar, { progress, onSecret: () => prog.setGod(!progress.god) }),
+      /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("main", { className: "wl-main", children: body }),
+      !focus && /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(import_jsx_runtime36.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("footer", { className: "wl-foot", children: /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("span", { children: [
           total.toLocaleString("es-ES"),
-          " secciones \xB7 22.394 audios \xB7 WyLingo web 1.0.0"
+          " secciones \xB7 22.394 audios \xB7 WyLingo web 1.3.0"
         ] }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(Nav, { route })
+        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(Nav, { route })
       ] })
     ] });
   }
 
   // src/main.tsx
-  var import_jsx_runtime36 = __toESM(require_jsx_runtime());
-  (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime36.jsx)(FileRouter, { children: /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(App, {}) }));
+  var import_jsx_runtime37 = __toESM(require_jsx_runtime());
+  (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime37.jsx)(FileRouter, { children: /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(App, {}) }));
 })();
 /*! Bundled license information:
 
