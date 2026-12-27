@@ -14608,7 +14608,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("button", { type: "button", className: "wl-btn wl-btn--ghost", onClick: () => setConfirming(false), children: "Mejor no" })
         ] }) : /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("button", { type: "button", className: "wl-btn wl-btn--ghost", onClick: () => setConfirming(true), children: "Borrar progreso" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("p", { className: "wl-footline", children: "WyLingo web 1.3.0 \xB7 1.005 secciones \xB7 22.394 audios del curso \xB7 Hecho por Yax y Yitxhak" })
+      /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("p", { className: "wl-footline", children: "WyLingo web 1.4.0 \xB7 1.005 secciones \xB7 22.394 audios del curso \xB7 Hecho por Yax y Yitxhak" })
     ] });
   }
 
@@ -14702,7 +14702,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       !focus && /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(import_jsx_runtime36.Fragment, { children: [
         /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("footer", { className: "wl-foot", children: /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("span", { children: [
           total.toLocaleString("es-ES"),
-          " secciones \xB7 22.394 audios \xB7 WyLingo web 1.3.0"
+          " secciones \xB7 22.394 audios \xB7 WyLingo web 1.4.0"
         ] }) }),
         /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(Nav, { route })
       ] })
