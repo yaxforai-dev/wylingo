@@ -14,7 +14,7 @@ on:
 
 jobs:
   build:
-    runs-on: macos-14
+    runs-on: macos-13
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
@@ -43,7 +43,7 @@ jobs:
           APP="ios/WyLingoApp/build/Build/Products/Debug-iphonesimulator/WyLingoApp.app"
           mkdir -p shots
           if [ ! -d "$APP" ]; then echo "no app built"; exit 0; fi
-          UDID=$(xcrun simctl list devices available -j | jq -r '[.devices[][] | select(.name|startswith("iPhone 16 Pro"))][0].udid // ([.devices[][] | select(.name|startswith("iPhone 16"))][0].udid)')
+          UDID=$(xcrun simctl list devices available -j | jq -r '([.devices[][] | select(.name|startswith("iPhone 16 Pro"))][0].udid) // ([.devices[][] | select(.name|startswith("iPhone 16"))][0].udid) // ([.devices[][] | select(.name|startswith("iPhone 15 Pro"))][0].udid) // ([.devices[][] | select(.name|startswith("iPhone 15"))][0].udid) // ([.devices[][] | select(.name|startswith("iPhone"))][0].udid)')
           echo "device=$UDID"
           xcrun simctl boot "$UDID" || true
           xcrun simctl bootstatus "$UDID" -b || true
