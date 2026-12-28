@@ -1,0 +1,80 @@
+WyLingo para iPhone — 1.4.6 (nativa)
+====================================
+
+Qué es
+------
+La app hecha en SwiftUI de verdad, sin meter la web dentro: cada pantalla es nativa.
+Sigue el diseño de tu web V1.3b (mismos colores, mismos carteles, mismo camino en zigzag,
+mismos personajes y mismos audios), pero dibujado con vistas de iOS.
+
+Qué hay hecho y qué no
+-----------------------
+Hecho y funcionando en el código:
+- Pantalla Aprender: barra de racha/gemas/corazones, cartel de la etapa con su color y su
+  personaje, los dos botones (Guía de gramática y Test de la etapa) y el camino en zigzag con
+  los ocho desplazamientos de la web, nodos de 72x64, burbuja EMPEZAR/SEGUIR y candados.
+- Lección: los nueve tipos de ejercicio de la web (escucha y elige, escribe lo que oyes, ¿es lo
+  que suena?, toca cada palabra para oírla, ordena la frase, completa el espacio en blanco,
+  elige la respuesta del diálogo, elige la palabra entre las tarjetas con personaje y la
+  conversación: te dicen una frase y eliges qué respondes), barra de progreso, comprobar, acierto/fallo con el color de la web y pantalla final
+  que guarda la sección como hecha, cuenta las perfectas y apunta tus fallos.
+- Práctica, con los ocho modos de la web ya funcionando:
+  · Repaso de fallos (con las palabras que has fallado de verdad)
+  · Contrarreloj de 60 s, con récord guardado
+  · Hablar en voz alta (micrófono y reconocimiento de voz)
+  · Test de nivel, que te dice en qué etapa empezar
+  · Dictado (oyes la frase y la escribes)
+  · ¿Verdadero o falso?
+  · Tarjetas de memoria (repaso espaciado con tus palabras)
+  · Pronunciación por sonidos (TH, SH, CH, -ED)
+  Además: la tarjeta de Wylson IA (busca la palabra en el curso y te la lee), el interruptor
+  de práctica sin corazones, tus tarjetas de hoy, tus fallos y tus palabras aprendidas.
+- Liga: clasificación de la semana con los diez personajes y tú (con Wylson), zonas de ascenso
+  y descenso, y el nombre de la liga según tu XP (Bronce, Plata, Oro, Rubí, Diamante).
+- Tienda: el mapache tendero, tus gemas, cofre diario gratis, recargar corazones, congelar
+  racha, doble XP 30 minutos y el cofre sorpresa del perro. Todo con su precio y su efecto.
+- Perfil completo: tus diez estadísticas, habilidades por destreza, meta diaria de XP (10 a
+  100), reto del mes, calendario de racha del mes, misiones de hoy, misiones de la semana,
+  ajustes (sonidos y micrófono), logros con sus niveles y reiniciar progreso.
+- Hoja de texto: el texto de la sección entero, frase a frase con su audio, y las palabras para
+  tocarlas.
+- Ficha de sección nativa, como la hoja de la web: cabecera con Wylson, Empezar/Repetir
+  sección, los botones (Historia, Radio, Gramática, Texto, Hablar), los objetivos en chips y
+  el vocabulario de la sección con su audio.
+- Historia: se lee por frases, cada una con su audio, y al final la pregunta de comprensión.
+- Radio: reproductor del programa, ver el texto y pregunta de comprensión.
+- Gramática: los ejemplos de la sección, cada uno con su audio.
+- Progreso guardado en el móvil: secciones, XP, gemas, corazones, racha con su calendario,
+  fallos, palabras aprendidas, habilidades, misiones cobradas y ajustes.
+- Audios: los 1.779 corregidos van dentro de la app; el resto se piden a la web, igual que
+  hace la V1.3b. Necesita internet para esos.
+- Los 10 personajes con sus poses y Wylson, dentro de la app.
+
+Lo que todavía no está:
+- El tutor de Wylson IA de la web llama a una IA por internet; aquí busca la palabra en el
+  curso y te la lee. Si quieres la explicación con IA de verdad, hay que meter una clave.
+- Las misiones de la web que dependen de cosas que aún no existen (niveles legendarios,
+  historias y radios contadas como misión) todavía no cuentan.
+
+Estado, con la verdad
+---------------------
+Escrito en el código y NO compilado ni probado: aquí no hay Xcode. Ábrelo, dale a cmd+R y
+mándame la captura de lo que veas, sobre todo si algo no compila.
+
+Los ejercicios de hablar piden permiso de micrófono y de reconocimiento de voz la primera vez
+(ya vienen declarados en el proyecto). Si lo deniegas, la app te lo dice y sigue funcionando.
+
+Cómo abrirla
+------------
+1. Descomprime el ZIP.
+2. Doble clic en WyLingoApp.xcodeproj.
+3. Elige el simulador de iPhone o tu iPhone.
+4. La firma ya viene con tu Team (L3MF8S45BA), automática.
+5. cmd+R.
+
+Liquid Glass
+------------
+La barra de pestañas usa el cristal del sistema. Para el cristal de iOS 26 hace falta Xcode 26;
+si tu Xcode es anterior, dímelo y lo cambio por material normal.
+
+Versión 1.4.6 (la 1.3.1 era la web metida dentro; esta ya no).

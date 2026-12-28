@@ -1,0 +1,302 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A0000000000000000000001 /* WylingoApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0000000000000000000001 /* WylingoApp.swift */; };
+		A0000000000000000000002 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0000000000000000000002 /* RootView.swift */; };
+		A0000000000000000000003 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0000000000000000000003 /* Theme.swift */; };
+		A0000000000000000000004 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0000000000000000000004 /* Models.swift */; };
+		A0000000000000000000005 /* Audio.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0000000000000000000005 /* Audio.swift */; };
+		A0000000000000000000006 /* PathView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0000000000000000000006 /* PathView.swift */; };
+		A0000000000000000000007 /* LessonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0000000000000000000007 /* LessonView.swift */; };
+		A0000000000000000000008 /* Tabs.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0000000000000000000008 /* Tabs.swift */; };
+		A0000000000000000000009 /* SectionSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0000000000000000000009 /* SectionSheetView.swift */; };
+		A000000000000000000000A /* Sheets.swift in Sources */ = {isa = PBXBuildFile; fileRef = B000000000000000000000A /* Sheets.swift */; };
+		D0000000000000000000001 /* data in Resources */ = {isa = PBXBuildFile; fileRef = C0000000000000000000001 /* data */; };
+		D0000000000000000000002 /* personajes in Resources */ = {isa = PBXBuildFile; fileRef = C0000000000000000000002 /* personajes */; };
+		D0000000000000000000003 /* audio in Resources */ = {isa = PBXBuildFile; fileRef = C0000000000000000000003 /* audio */; };
+		D0000000000000000000004 /* wylson in Resources */ = {isa = PBXBuildFile; fileRef = C0000000000000000000004 /* wylson */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		B000000000000000000000FF /* WyLingoApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = WyLingoApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B0000000000000000000001 /* WylingoApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WylingoApp.swift; sourceTree = "<group>"; };
+		B0000000000000000000002 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		B0000000000000000000003 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		B0000000000000000000004 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		B0000000000000000000005 /* Audio.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Audio.swift; sourceTree = "<group>"; };
+		B0000000000000000000006 /* PathView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PathView.swift; sourceTree = "<group>"; };
+		B0000000000000000000007 /* LessonView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LessonView.swift; sourceTree = "<group>"; };
+		B0000000000000000000008 /* Tabs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tabs.swift; sourceTree = "<group>"; };
+		B0000000000000000000009 /* SectionSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SectionSheetView.swift; sourceTree = "<group>"; };
+		B000000000000000000000A /* Sheets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sheets.swift; sourceTree = "<group>"; };
+		C0000000000000000000001 /* data */ = {isa = PBXFileReference; lastKnownFileType = folder; path = data; sourceTree = "<group>"; };
+		C0000000000000000000002 /* personajes */ = {isa = PBXFileReference; lastKnownFileType = folder; path = personajes; sourceTree = "<group>"; };
+		C0000000000000000000003 /* audio */ = {isa = PBXFileReference; lastKnownFileType = folder; path = audio; sourceTree = "<group>"; };
+		C0000000000000000000004 /* wylson */ = {isa = PBXFileReference; lastKnownFileType = folder; path = wylson; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		E00000000000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		E00000000000000000000002 = {
+			isa = PBXGroup;
+			children = (
+				E00000000000000000000003 /* WyLingoApp */,
+				E00000000000000000000004 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		E00000000000000000000003 /* WyLingoApp */ = {
+			isa = PBXGroup;
+			children = (
+				B0000000000000000000001 /* WylingoApp.swift */,
+				B0000000000000000000002 /* RootView.swift */,
+				B0000000000000000000003 /* Theme.swift */,
+				B0000000000000000000004 /* Models.swift */,
+				B0000000000000000000005 /* Audio.swift */,
+				B0000000000000000000006 /* PathView.swift */,
+				B0000000000000000000007 /* LessonView.swift */,
+				B0000000000000000000008 /* Tabs.swift */,
+				B0000000000000000000009 /* SectionSheetView.swift */,
+				B000000000000000000000A /* Sheets.swift */,
+				C0000000000000000000001 /* data */,
+				C0000000000000000000002 /* personajes */,
+				C0000000000000000000003 /* audio */,
+				C0000000000000000000004 /* wylson */,
+			);
+			path = WyLingoApp;
+			sourceTree = "<group>";
+		};
+		E00000000000000000000004 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				B000000000000000000000FF /* WyLingoApp.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		E00000000000000000000005 /* WyLingoApp */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E00000000000000000000006 /* Build configuration list for PBXNativeTarget "WyLingoApp" */;
+			buildPhases = (
+				E00000000000000000000007 /* Sources */,
+				E00000000000000000000001 /* Frameworks */,
+				E00000000000000000000008 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = WyLingoApp;
+			productName = WyLingoApp;
+			productReference = B000000000000000000000FF /* WyLingoApp.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		E00000000000000000000009 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					E00000000000000000000005 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+				};
+			};
+			buildConfigurationList = E0000000000000000000000A /* Build configuration list for PBXProject "WyLingoApp" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = es;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				es,
+				en,
+				Base,
+			);
+			mainGroup = E00000000000000000000002;
+			productRefGroup = E00000000000000000000004 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				E00000000000000000000005 /* WyLingoApp */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		E00000000000000000000008 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D0000000000000000000001 /* data in Resources */,
+				D0000000000000000000002 /* personajes in Resources */,
+				D0000000000000000000003 /* audio in Resources */,
+				D0000000000000000000004 /* wylson in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		E00000000000000000000007 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A0000000000000000000001 /* WylingoApp.swift in Sources */,
+				A0000000000000000000002 /* RootView.swift in Sources */,
+				A0000000000000000000003 /* Theme.swift in Sources */,
+				A0000000000000000000004 /* Models.swift in Sources */,
+				A0000000000000000000005 /* Audio.swift in Sources */,
+				A0000000000000000000006 /* PathView.swift in Sources */,
+				A0000000000000000000007 /* LessonView.swift in Sources */,
+				A0000000000000000000008 /* Tabs.swift in Sources */,
+				A0000000000000000000009 /* SectionSheetView.swift in Sources */,
+				A000000000000000000000A /* Sheets.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		E0000000000000000000000B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		E0000000000000000000000C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		E0000000000000000000000D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = L3MF8S45BA;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = WyLingo;
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "WyLingo usa el micrófono para los ejercicios de hablar y de pronunciación.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "WyLingo escucha lo que dices para corregir tu pronunciación.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIStatusBarStyle = UIStatusBarStyleDefault;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.4.6;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yax.wylingo;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		E0000000000000000000000E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = L3MF8S45BA;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = WyLingo;
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "WyLingo usa el micrófono para los ejercicios de hablar y de pronunciación.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "WyLingo escucha lo que dices para corregir tu pronunciación.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIStatusBarStyle = UIStatusBarStyleDefault;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.4.6;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yax.wylingo;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		E0000000000000000000000A /* Build configuration list for PBXProject "WyLingoApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E0000000000000000000000B /* Debug */,
+				E0000000000000000000000C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		E00000000000000000000006 /* Build configuration list for PBXNativeTarget "WyLingoApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E0000000000000000000000D /* Debug */,
+				E0000000000000000000000E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = E00000000000000000000009 /* Project object */;
+}
