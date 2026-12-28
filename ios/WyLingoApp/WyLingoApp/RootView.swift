@@ -7,6 +7,15 @@ struct RootView: View {
     @State private var tab = 0
     @State private var sheet: SectionRoute?
 
+    init() {
+        let args = ProcessInfo.processInfo.arguments
+        if let i = args.firstIndex(of: "-tour"), i + 1 < args.count {
+            let s = args[i + 1]
+            let map = ["review": 1, "league": 2, "shop": 3, "profile": 4]
+            _tab = State(initialValue: map[s] ?? 0)
+        }
+    }
+
     var body: some View {
         VStack(spacing: 0) {
             topChrome
@@ -21,7 +30,7 @@ struct RootView: View {
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
-        .background(D.bg)
+        .background(D.bg.ignoresSafeArea())
         .safeAreaInset(edge: .bottom, spacing: 0) { bottomNav }
         .environmentObject(course)
         .environmentObject(progress)

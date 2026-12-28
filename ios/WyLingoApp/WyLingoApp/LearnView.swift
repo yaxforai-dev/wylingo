@@ -160,7 +160,7 @@ struct LearnView: View {
             }
             .padding(.bottom, 6)
             HStack(alignment: .top, spacing: 10) {
-                WylImg(name: "saludo", size: 46, folder: "personajes/mujer-turquesa")
+                WylImg(name: "mujer-turquesa-01-saludo-finished", size: 46, folder: "personajes/mujer-turquesa")
                 VStack(alignment: .leading, spacing: 0) {
                     Text("Gana \(goal) XP (tu meta)")
                         .font(F.nunito(16, 700))

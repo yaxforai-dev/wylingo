@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       tour:
-        description: "space separated tour screens (empty = single launch)"
+        description: "space separated tour screens"
         required: false
-        default: ""
+        default: "learn review league shop profile"
   push:
     paths:
       - "ios/**"
@@ -26,8 +26,7 @@ jobs:
       - name: Toolchain
         run: |
           xcodebuild -version
-          xcrun simctl list runtimes
-          xcrun simctl list devices available | sed -n '1,60p'
+          xcrun simctl list devices available | sed -n '1,40p'
 
       - name: Build
         run: |
@@ -37,13 +36,14 @@ jobs:
             -configuration Debug -sdk iphonesimulator \
             -destination 'generic/platform=iOS Simulator' \
             -derivedDataPath build CODE_SIGNING_ALLOWED=NO \
-            build 2>&1 | tee build.log | grep -E "error:|warning:|BUILD |Compiling|note:" | tail -120
-          echo "exit=$?"
+            build > build.log 2>&1 || true
+          grep -E "error:" build.log | head -40 || true
+          tail -3 build.log
+          if ! grep -q "BUILD SUCCEEDED" build.log; then echo "BUILD FAILED"; exit 1; fi
 
       - name: Screenshots
         if: always()
         run: |
-          set -x
           APP="ios/WyLingoApp/build/Build/Products/Debug-iphonesimulator/WyLingoApp.app"
           mkdir -p shots
           if [ ! -d "$APP" ]; then echo "no app built"; exit 0; fi
@@ -55,13 +55,13 @@ jobs:
           xcrun simctl status_bar "$UDID" override --time "9:41" --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4 || true
           xcrun simctl install "$UDID" "$APP"
           TOUR="${{ github.event.inputs.tour }}"
-          if [ -z "$TOUR" ]; then TOUR="learn"; fi
+          if [ -z "$TOUR" ]; then TOUR="learn review league shop profile"; fi
           for s in $TOUR; do
             xcrun simctl terminate "$UDID" com.yax.wylingo 2>/dev/null || true
-            xcrun simctl launch "$UDID" com.yax.wylingo -tour "$s" || true
-            sleep 4
+            xcrun simctl launch "$UDID" com.yax.wylingo -tour "$s" >/dev/null 2>&1 || true
+            sleep 5
             xcrun simctl io "$UDID" screenshot "shots/$s.png" || true
-            xcrun simctl spawn "$UDID" log show --last 30s --predicate 'processImagePath CONTAINS "WyLingo"' 2>/dev/null | tail -30 > "shots/$s.log" || true
+            xcrun simctl terminate "$UDID" com.yax.wylingo 2>/dev/null || true
           done
           ls -la shots
 

@@ -10,7 +10,6 @@ struct WylingoApp: App {
     var body: some Scene {
         WindowGroup {
             RootView()
-                .ignoresSafeArea()
                 .preferredColorScheme(.light)
         }
     }
