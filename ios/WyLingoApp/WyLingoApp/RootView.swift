@@ -22,9 +22,9 @@ struct RootView: View {
             Group {
                 switch tab {
                 case 0: LearnView { e, s in sheet = SectionRoute(etapa: e, section: s) }
-                case 1: PracticeView()
-                case 2: LeagueView()
-                case 3: ShopView()
+                case 1: PracticeScreen()
+                case 2: LeagueScreen()
+                case 3: ShopScreen()
                 default: ProfileView()
                 }
             }

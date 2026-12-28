@@ -25,6 +25,8 @@
 		D0000000000000000000005 /* fonts in Resources */ = {isa = PBXBuildFile; fileRef = C0000000000000000000005 /* fonts */; };
 		D0000000000000000000006 /* icons in Resources */ = {isa = PBXBuildFile; fileRef = C0000000000000000000006 /* icons */; };
 		D0000000000000000000007 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C0000000000000000000007 /* Assets.xcassets */; };
+		A000000000000000000000D /* PracticeScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = B000000000000000000000D /* PracticeScreen.swift */; };
+		A000000000000000000000E /* LeagueShopScreens.swift in Sources */ = {isa = PBXBuildFile; fileRef = B000000000000000000000E /* LeagueShopScreens.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -47,6 +49,8 @@
 		C0000000000000000000005 /* fonts */ = {isa = PBXFileReference; lastKnownFileType = folder; path = fonts; sourceTree = "<group>"; };
 		C0000000000000000000006 /* icons */ = {isa = PBXFileReference; lastKnownFileType = folder; path = icons; sourceTree = "<group>"; };
 		C0000000000000000000007 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		B000000000000000000000D /* PracticeScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeScreen.swift; sourceTree = "<group>"; };
+		B000000000000000000000E /* LeagueShopScreens.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LeagueShopScreens.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -80,6 +84,8 @@
 				B0000000000000000000008 /* Tabs.swift */,
 				B0000000000000000000009 /* SectionSheetView.swift */,
 				B000000000000000000000A /* Sheets.swift */,
+				B000000000000000000000D /* PracticeScreen.swift */,
+				B000000000000000000000E /* LeagueShopScreens.swift */,
 				B000000000000000000000B /* Design.swift */,
 				B000000000000000000000C /* LearnView.swift */,
 				C0000000000000000000005 /* fonts */,
@@ -179,6 +185,8 @@
 			files = (
 				A0000000000000000000001 /* WylingoApp.swift in Sources */,
 				A000000000000000000000C /* LearnView.swift in Sources */,
+				A000000000000000000000D /* PracticeScreen.swift in Sources */,
+				A000000000000000000000E /* LeagueShopScreens.swift in Sources */,
 				A000000000000000000000B /* Design.swift in Sources */,
 				A0000000000000000000002 /* RootView.swift in Sources */,
 				A0000000000000000000003 /* Theme.swift in Sources */,
