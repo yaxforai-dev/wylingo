@@ -12,7 +12,6 @@
 		A0000000000000000000003 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0000000000000000000003 /* Theme.swift */; };
 		A0000000000000000000004 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0000000000000000000004 /* Models.swift */; };
 		A0000000000000000000005 /* Audio.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0000000000000000000005 /* Audio.swift */; };
-		A0000000000000000000006 /* PathView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0000000000000000000006 /* PathView.swift */; };
 		A0000000000000000000007 /* LessonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0000000000000000000007 /* LessonView.swift */; };
 		A0000000000000000000008 /* Tabs.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0000000000000000000008 /* Tabs.swift */; };
 		A0000000000000000000009 /* SectionSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0000000000000000000009 /* SectionSheetView.swift */; };
@@ -21,6 +20,10 @@
 		D0000000000000000000002 /* personajes in Resources */ = {isa = PBXBuildFile; fileRef = C0000000000000000000002 /* personajes */; };
 		D0000000000000000000003 /* audio in Resources */ = {isa = PBXBuildFile; fileRef = C0000000000000000000003 /* audio */; };
 		D0000000000000000000004 /* wylson in Resources */ = {isa = PBXBuildFile; fileRef = C0000000000000000000004 /* wylson */; };
+		A000000000000000000000B /* Design.swift in Sources */ = {isa = PBXBuildFile; fileRef = B000000000000000000000B /* Design.swift */; };
+		A000000000000000000000C /* LearnView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B000000000000000000000C /* LearnView.swift */; };
+		D0000000000000000000005 /* fonts in Resources */ = {isa = PBXBuildFile; fileRef = C0000000000000000000005 /* fonts */; };
+		D0000000000000000000006 /* icons in Resources */ = {isa = PBXBuildFile; fileRef = C0000000000000000000006 /* icons */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -30,7 +33,6 @@
 		B0000000000000000000003 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		B0000000000000000000004 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
 		B0000000000000000000005 /* Audio.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Audio.swift; sourceTree = "<group>"; };
-		B0000000000000000000006 /* PathView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PathView.swift; sourceTree = "<group>"; };
 		B0000000000000000000007 /* LessonView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LessonView.swift; sourceTree = "<group>"; };
 		B0000000000000000000008 /* Tabs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tabs.swift; sourceTree = "<group>"; };
 		B0000000000000000000009 /* SectionSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SectionSheetView.swift; sourceTree = "<group>"; };
@@ -39,6 +41,10 @@
 		C0000000000000000000002 /* personajes */ = {isa = PBXFileReference; lastKnownFileType = folder; path = personajes; sourceTree = "<group>"; };
 		C0000000000000000000003 /* audio */ = {isa = PBXFileReference; lastKnownFileType = folder; path = audio; sourceTree = "<group>"; };
 		C0000000000000000000004 /* wylson */ = {isa = PBXFileReference; lastKnownFileType = folder; path = wylson; sourceTree = "<group>"; };
+		B000000000000000000000B /* Design.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Design.swift; sourceTree = "<group>"; };
+		B000000000000000000000C /* LearnView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearnView.swift; sourceTree = "<group>"; };
+		C0000000000000000000005 /* fonts */ = {isa = PBXFileReference; lastKnownFileType = folder; path = fonts; sourceTree = "<group>"; };
+		C0000000000000000000006 /* icons */ = {isa = PBXFileReference; lastKnownFileType = folder; path = icons; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -68,11 +74,14 @@
 				B0000000000000000000003 /* Theme.swift */,
 				B0000000000000000000004 /* Models.swift */,
 				B0000000000000000000005 /* Audio.swift */,
-				B0000000000000000000006 /* PathView.swift */,
 				B0000000000000000000007 /* LessonView.swift */,
 				B0000000000000000000008 /* Tabs.swift */,
 				B0000000000000000000009 /* SectionSheetView.swift */,
 				B000000000000000000000A /* Sheets.swift */,
+				B000000000000000000000B /* Design.swift */,
+				B000000000000000000000C /* LearnView.swift */,
+				C0000000000000000000005 /* fonts */,
+				C0000000000000000000006 /* icons */,
 				C0000000000000000000001 /* data */,
 				C0000000000000000000002 /* personajes */,
 				C0000000000000000000003 /* audio */,
@@ -148,6 +157,8 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				D0000000000000000000005 /* fonts in Resources */,
+				D0000000000000000000006 /* icons in Resources */,
 				D0000000000000000000001 /* data in Resources */,
 				D0000000000000000000002 /* personajes in Resources */,
 				D0000000000000000000003 /* audio in Resources */,
@@ -163,11 +174,12 @@
 			buildActionMask = 2147483647;
 			files = (
 				A0000000000000000000001 /* WylingoApp.swift in Sources */,
+				A000000000000000000000C /* LearnView.swift in Sources */,
+				A000000000000000000000B /* Design.swift in Sources */,
 				A0000000000000000000002 /* RootView.swift in Sources */,
 				A0000000000000000000003 /* Theme.swift in Sources */,
 				A0000000000000000000004 /* Models.swift in Sources */,
 				A0000000000000000000005 /* Audio.swift in Sources */,
-				A0000000000000000000006 /* PathView.swift in Sources */,
 				A0000000000000000000007 /* LessonView.swift in Sources */,
 				A0000000000000000000008 /* Tabs.swift in Sources */,
 				A0000000000000000000009 /* SectionSheetView.swift in Sources */,
@@ -235,7 +247,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.4.6;
+				MARKETING_VERSION = 1.5.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.yax.wylingo;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -265,7 +277,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.4.6;
+				MARKETING_VERSION = 1.5.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.yax.wylingo;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";

@@ -8,69 +8,158 @@ struct RootView: View {
     @State private var sheet: SectionRoute?
 
     var body: some View {
-        ZStack(alignment: .bottom) {
+        VStack(spacing: 0) {
+            topChrome
             Group {
                 switch tab {
-                case 0:
-                    PathView { etapa, section in sheet = SectionRoute(etapa: etapa, section: section) }
-                case 1:
-                    PracticeView()
-                case 2:
-                    LeagueView()
-                case 3:
-                    ShopView()
-                default:
-                    ProfileView()
+                case 0: LearnView { e, s in sheet = SectionRoute(etapa: e, section: s) }
+                case 1: PracticeView()
+                case 2: LeagueView()
+                case 3: ShopView()
+                default: ProfileView()
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-
-            tabBar
         }
+        .background(D.bg)
+        .safeAreaInset(edge: .bottom, spacing: 0) { bottomNav }
         .environmentObject(course)
         .environmentObject(progress)
-        .background(Theme.bg)
         .fullScreenCover(item: $sheet) { route in
             SectionSheetView(etapa: route.etapa, section: route.section)
                 .environmentObject(course)
                 .environmentObject(progress)
         }
-        .tint(Theme.ink)
+        .tint(D.ink)
     }
 
-    private var tabBar: some View {
-        HStack(spacing: 0) {
-            tabButton(0, "house.fill", "Aprender")
-            tabButton(1, "dumbbell.fill", "Práctica")
-            tabButton(2, "shield.fill", "Liga")
-            tabButton(3, "shippingbox.fill", "Tienda")
-            tabButton(4, "person.fill", "Perfil")
+    // MARK: - Cabecera (topchrome de la web)
+
+    private var topChrome: some View {
+        VStack(spacing: 0) {
+            HStack(spacing: 7) {
+                WylImg(name: "saludo", size: 38)
+                HStack(spacing: 0) {
+                    Text("Wy").foregroundStyle(D.yellow)
+                        .shadow(color: D.yellowDark, radius: 0, x: 0, y: 2)
+                    Text("Lingo").foregroundStyle(D.ink)
+                }
+                .font(F.baloo(23.2, 700))
+                BrandBadge(text: "V1.3b")
+                Spacer(minLength: 0)
+            }
+            .padding(.top, 2)
+            .padding(.bottom, 4)
+
+            HStack(spacing: 2) {
+                stat(icon: "flame", value: "\(progress.streak)", tint: D.flame)
+                stat(icon: "bolt", value: "\(progress.xp)", tint: D.amberText)
+                stat(icon: "gem", value: "\(progress.gems)", tint: D.ink)
+                stat(icon: "heart", value: "\(progress.hearts)", tint: D.coral)
+            }
+            .padding(.top, 4)
+            .padding(.bottom, 10)
         }
-        .padding(.vertical, 8)
-        .padding(.horizontal, 6)
-        .background(.regularMaterial)
-        .overlay(alignment: .top) { Rectangle().fill(Theme.line).frame(height: 1) }
+        .padding(.top, 6)
+        .padding(.horizontal, 14)
+        .background(D.bg)
+        .overlay(alignment: .bottom) { Rectangle().fill(D.line).frame(height: 2) }
     }
 
-    private func tabButton(_ index: Int, _ symbol: String, _ label: String) -> some View {
-        Button {
+    private func stat(icon: String, value: String, tint: Color) -> some View {
+        HStack(spacing: 4) {
+            Ico(name: icon, size: 24, color: tint)
+            Text(value)
+                .font(F.nunito(15.68, 900))
+                .foregroundStyle(D.ink)
+        }
+        .padding(.vertical, 5)
+        .padding(.horizontal, 3)
+        .frame(maxWidth: .infinity)
+    }
+
+    // MARK: - Barra de abajo (bottomnav de la web)
+
+    private var bottomNav: some View {
+        HStack(spacing: 0) {
+            navBtn(0, "home", "Aprender")
+            navBtn(1, "dumbbell", "Práctica", badge: progress.mistakes.count)
+            navBtn(2, "shield", "Liga")
+            navBtn(3, "chest", "Tienda")
+            navBtn(4, "user", "Perfil")
+        }
+        .padding(.top, 7)
+        .padding(.horizontal, 4)
+        .padding(.bottom, 7)
+        .background(D.bg)
+        .overlay(alignment: .top) { Rectangle().fill(D.line).frame(height: 2) }
+    }
+
+    private func navBtn(_ index: Int, _ icon: String, _ label: String, badge: Int = 0) -> some View {
+        let on = tab == index
+        return Button {
             tab = index
         } label: {
-            VStack(spacing: 3) {
-                Image(systemName: symbol)
-                    .font(.system(size: 20, weight: .bold))
-                Text(label)
-                    .font(.system(size: 10, weight: .heavy, design: .rounded))
+            VStack(spacing: 1) {
+                Ico(name: icon, size: 29, color: on ? D.amberText : Color(hex: 0xAFAFAF))
+                Text(label.uppercased())
+                    .font(F.nunito(9.92, 900))
+                    .tracking(0.04 * 9.92)
+                    .foregroundStyle(on ? D.amberText : Color(hex: 0xAFAFAF))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.6)
             }
-            .foregroundStyle(tab == index ? Theme.ink : Theme.muted)
-            .frame(maxWidth: .infinity)
-            .padding(.vertical, 4)
+            .frame(width: 62, height: 54)
             .background(
-                RoundedRectangle(cornerRadius: 14, style: .continuous)
-                    .fill(tab == index ? Theme.yellowSoft : .clear)
+                RoundedRectangle(cornerRadius: 16, style: .continuous)
+                    .fill(on ? D.yellowSoft : .clear)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 16, style: .continuous)
+                            .strokeBorder(on ? D.yellow : .clear, lineWidth: 2)
+                    )
+                    .shadow(color: on ? D.yellowDark : .clear, radius: 0, x: 0, y: 4)
             )
+            .offset(y: on ? -4 : 0)
+            .scaleEffect(on ? 1.06 : 1)
+            .overlay(alignment: .topTrailing) {
+                if badge > 0 {
+                    Text("\(badge)")
+                        .font(F.nunito(11.5, 900))
+                        .foregroundStyle(.white)
+                        .padding(.horizontal, 5)
+                        .frame(minWidth: 20, minHeight: 20)
+                        .background(Capsule().fill(D.coral))
+                        .offset(x: 2, y: 2)
+                }
+            }
         }
         .buttonStyle(.plain)
+        .frame(maxWidth: .infinity)
+    }
+}
+
+// MARK: - Imágenes de Wylson y de los personajes
+
+struct WylImg: View {
+    let name: String
+    var size: CGFloat
+    var folder: String = "wylson"
+
+    var body: some View {
+        Group {
+            if let img = WylImg.load(name, folder) {
+                Image(uiImage: img).resizable().scaledToFit()
+            } else {
+                Color.clear
+            }
+        }
+        .frame(width: size, height: size)
+    }
+
+    static func load(_ name: String, _ folder: String) -> UIImage? {
+        guard let url = Bundle.main.url(forResource: name, withExtension: "png", subdirectory: folder) else { return nil }
+        guard let data = try? Data(contentsOf: url) else { return nil }
+        return UIImage(data: data)
     }
 }
 
