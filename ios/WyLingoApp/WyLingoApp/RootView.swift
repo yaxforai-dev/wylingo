@@ -25,7 +25,7 @@ struct RootView: View {
                 case 1: PracticeScreen()
                 case 2: LeagueScreen()
                 case 3: ShopScreen()
-                default: ProfileView()
+                default: ProfileScreen()
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)

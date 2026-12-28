@@ -27,6 +27,7 @@
 		D0000000000000000000007 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C0000000000000000000007 /* Assets.xcassets */; };
 		A000000000000000000000D /* PracticeScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = B000000000000000000000D /* PracticeScreen.swift */; };
 		A000000000000000000000E /* LeagueShopScreens.swift in Sources */ = {isa = PBXBuildFile; fileRef = B000000000000000000000E /* LeagueShopScreens.swift */; };
+		A000000000000000000000F /* ProfileScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = B000000000000000000000F /* ProfileScreen.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -51,6 +52,7 @@
 		C0000000000000000000007 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		B000000000000000000000D /* PracticeScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeScreen.swift; sourceTree = "<group>"; };
 		B000000000000000000000E /* LeagueShopScreens.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LeagueShopScreens.swift; sourceTree = "<group>"; };
+		B000000000000000000000F /* ProfileScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileScreen.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -86,6 +88,7 @@
 				B000000000000000000000A /* Sheets.swift */,
 				B000000000000000000000D /* PracticeScreen.swift */,
 				B000000000000000000000E /* LeagueShopScreens.swift */,
+				B000000000000000000000F /* ProfileScreen.swift */,
 				B000000000000000000000B /* Design.swift */,
 				B000000000000000000000C /* LearnView.swift */,
 				C0000000000000000000005 /* fonts */,
@@ -187,6 +190,7 @@
 				A000000000000000000000C /* LearnView.swift in Sources */,
 				A000000000000000000000D /* PracticeScreen.swift in Sources */,
 				A000000000000000000000E /* LeagueShopScreens.swift in Sources */,
+				A000000000000000000000F /* ProfileScreen.swift in Sources */,
 				A000000000000000000000B /* Design.swift in Sources */,
 				A0000000000000000000002 /* RootView.swift in Sources */,
 				A0000000000000000000003 /* Theme.swift in Sources */,
