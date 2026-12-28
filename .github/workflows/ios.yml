@@ -1,0 +1,75 @@
+name: ios
+
+on:
+  workflow_dispatch:
+    inputs:
+      tour:
+        description: "space separated tour screens (empty = single launch)"
+        required: false
+        default: ""
+  push:
+    paths:
+      - "ios/**"
+      - ".github/workflows/ios.yml"
+
+concurrency:
+  group: ios
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Toolchain
+        run: |
+          xcodebuild -version
+          xcrun simctl list runtimes
+          xcrun simctl list devices available | sed -n '1,60p'
+
+      - name: Build
+        run: |
+          set -o pipefail
+          cd ios/WyLingoApp
+          xcodebuild -project WyLingoApp.xcodeproj -scheme WyLingoApp \
+            -configuration Debug -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO \
+            build 2>&1 | tee build.log | grep -E "error:|warning:|BUILD |Compiling|note:" | tail -120
+          echo "exit=$?"
+
+      - name: Screenshots
+        if: always()
+        run: |
+          set -x
+          APP="ios/WyLingoApp/build/Build/Products/Debug-iphonesimulator/WyLingoApp.app"
+          mkdir -p shots
+          if [ ! -d "$APP" ]; then echo "no app built"; exit 0; fi
+          UDID=$(xcrun simctl list devices available -j | jq -r '[.devices[][] | select(.name|startswith("iPhone 16 Pro"))][0].udid // ([.devices[][] | select(.name|startswith("iPhone 16"))][0].udid)')
+          echo "device=$UDID"
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b || true
+          xcrun simctl ui "$UDID" appearance light || true
+          xcrun simctl status_bar "$UDID" override --time "9:41" --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4 || true
+          xcrun simctl install "$UDID" "$APP"
+          TOUR="${{ github.event.inputs.tour }}"
+          if [ -z "$TOUR" ]; then TOUR="learn"; fi
+          for s in $TOUR; do
+            xcrun simctl terminate "$UDID" com.yax.wylingo 2>/dev/null || true
+            xcrun simctl launch "$UDID" com.yax.wylingo -tour "$s" || true
+            sleep 4
+            xcrun simctl io "$UDID" screenshot "shots/$s.png" || true
+            xcrun simctl spawn "$UDID" log show --last 30s --predicate 'processImagePath CONTAINS "WyLingo"' 2>/dev/null | tail -30 > "shots/$s.log" || true
+          done
+          ls -la shots
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ios-artifacts
+          path: |
+            ios/WyLingoApp/build.log
+            shots/
+          retention-days: 14
