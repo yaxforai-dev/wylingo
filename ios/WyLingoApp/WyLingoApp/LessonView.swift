@@ -43,19 +43,36 @@ struct LessonView: View {
     }
 
     private var header: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: 10) {
             Button { dismiss() } label: {
-                Image(systemName: "xmark").font(.system(size: 17, weight: .black))
+                Ico(name: "cross", size: 28, color: Color(hex: 0xAFAFAF))
+                    .frame(width: 40, height: 40)
             }
-            ProgressView(value: Double(index), total: Double(max(exercises.count, 1)))
-                .tint(Theme.yellow)
-            Text("\(min(index + 1, exercises.count))/\(exercises.count)")
-                .font(.system(size: 13, weight: .black, design: .rounded))
-                .foregroundStyle(Theme.muted)
+            .buttonStyle(.plain)
+            GeometryReader { geo in
+                let pct = Double(index) / Double(max(exercises.count, 1))
+                ZStack(alignment: .leading) {
+                    Capsule().fill(D.line)
+                    Capsule().fill(D.yellow).frame(width: max(0, geo.size.width * pct))
+                    WylImg(name: "saludo", size: 38)
+                        .offset(x: max(0, geo.size.width * pct) - 19, y: -10)
+                }
+                .frame(height: 18)
+                .frame(maxHeight: .infinity)
+            }
+            .frame(height: 44)
+            HStack(spacing: 5) {
+                Ico(name: "heart", size: 28, color: D.coral)
+                Text("\(progress.hearts)")
+                    .font(F.nunito(17.6, 900))
+                    .foregroundStyle(D.coral)
+            }
+            .frame(minWidth: 46, alignment: .trailing)
         }
-        .padding(.horizontal, 16)
-        .padding(.vertical, 12)
-        .background(Theme.bg)
+        .padding(.horizontal, 14)
+        .padding(.top, 14)
+        .padding(.bottom, 6)
+        .background(D.bg)
     }
 
     @ViewBuilder
@@ -231,26 +248,28 @@ struct LessonView: View {
             if !isRight, let item = currentItem { progress.markMistake(item.id) }
         } label: {
             Text(text)
-                .font(.system(size: 17, weight: .heavy, design: .rounded))
-                .frame(maxWidth: .infinity, minHeight: 56, alignment: .leading)
+                .font(F.nunito(16.32, 800))
+                .foregroundStyle(border(text, isRight))
+                .frame(maxWidth: .infinity, minHeight: 54, alignment: .leading)
+                .padding(.vertical, 14)
                 .padding(.horizontal, 14)
-                .background(background(text, isRight), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-                .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous)
+                .background(background(text, isRight), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous)
                     .strokeBorder(border(text, isRight), lineWidth: 2))
         }
         .buttonStyle(.plain)
     }
 
     private func background(_ text: String, _ isRight: Bool) -> Color {
-        guard feedback != nil else { return picked == text ? Theme.yellowSoft : Theme.surface2 }
-        if isRight { return Theme.greenSoft }
-        return picked == text ? Theme.redSoft : Theme.surface2
+        guard feedback != nil else { return picked == text ? D.yellowSoft : D.surface }
+        if isRight { return D.greenSoft }
+        return picked == text ? D.redSoft : D.surface
     }
 
     private func border(_ text: String, _ isRight: Bool) -> Color {
-        guard feedback != nil else { return picked == text ? Theme.yellow : Theme.line }
-        if isRight { return Theme.green }
-        return picked == text ? Theme.coral : Theme.line
+        guard feedback != nil else { return picked == text ? D.yellow : D.line }
+        if isRight { return D.greenDark }
+        return picked == text ? D.coralDark : D.line
     }
 
     private func checkButton(_ symbol: String, right: Bool) -> some View {
@@ -274,29 +293,51 @@ struct LessonView: View {
     private var footer: some View {
         VStack(spacing: 10) {
             if let ok = feedback {
-                HStack(spacing: 10) {
-                    Image(systemName: ok ? "checkmark.circle.fill" : "xmark.circle.fill")
-                        .font(.system(size: 22, weight: .black))
-                        .foregroundStyle(ok ? Theme.green : Theme.coral)
-                    Text(ok ? "¡Correcto!" : "Solución: \(solution)")
-                        .font(.system(size: 16, weight: .heavy, design: .rounded))
-                    Spacer()
+                HStack(spacing: 14) {
+                    ZStack {
+                        Circle().fill(D.surface)
+                        Ico(name: ok ? "check" : "cross", size: 26, color: ok ? D.green : D.coral)
+                    }
+                    .frame(width: 42, height: 42)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(ok ? "¡Correcto!" : "Solución: \(solution)")
+                            .font(F.nunito(17.92, 900))
+                            .foregroundStyle(ok ? D.greenDark : D.coralDark)
+                            .fixedSize(horizontal: false, vertical: true)
+                        Text(ok ? "Bien hecho, sigue así." : "Tranquilo, así se aprende.")
+                            .font(F.nunito(14.4, 800))
+                            .foregroundStyle(D.muted)
+                    }
+                    Spacer(minLength: 0)
                 }
-                .padding(14)
-                .background(ok ? Theme.greenSoft : Theme.redSoft,
-                            in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                .padding(.bottom, 2)
             }
             Button {
                 advance()
             } label: {
-                Text(finished ? "Terminar" : (feedback == nil ? "Comprobar" : "Continuar"))
+                Text(finished ? "TERMINAR" : (feedback == nil ? "COMPROBAR" : "CONTINUAR"))
+                    .font(F.nunito(16, 900))
+                    .tracking(0.07 * 16)
+                    .foregroundStyle(canCheck ? (feedback == nil ? .white : D.ink) : Color(hex: 0xAFAFAF))
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 15)
+                    .background(
+                        RoundedRectangle(cornerRadius: 16, style: .continuous)
+                            .fill(canCheck ? (feedback == nil ? D.green : D.yellow) : D.line)
+                            .shadow(color: canCheck ? (feedback == nil ? D.greenDark : D.yellowDark) : Color(hex: 0xCFCFCF),
+                                    radius: 0, x: 0, y: 4)
+                    )
             }
-            .buttonStyle(BigButtonStyle(fill: Theme.yellow, shadow: Theme.yellowDark))
+            .buttonStyle(.plain)
             .disabled(!canCheck)
-            .opacity(canCheck ? 1 : 0.45)
         }
-        .padding(16)
-        .background(Theme.bg)
+        .padding(.horizontal, 14)
+        .padding(.top, 12)
+        .padding(.bottom, 12)
+        .background(feedback == nil ? D.bg : (feedback == true ? D.greenSoft : D.redSoft))
+        .overlay(alignment: .top) {
+            Rectangle().fill(feedback == nil ? D.line : .clear).frame(height: 2)
+        }
     }
 
     private var solution: String {

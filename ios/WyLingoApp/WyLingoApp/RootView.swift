@@ -13,6 +13,9 @@ struct RootView: View {
             let s = args[i + 1]
             let map = ["review": 1, "league": 2, "shop": 3, "profile": 4]
             _tab = State(initialValue: map[s] ?? 0)
+            if s == "sheet" {
+                _sheet = State(initialValue: SectionRoute(etapa: 1, section: 1))
+            }
         }
     }
 

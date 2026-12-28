@@ -1,80 +1,58 @@
-WyLingo para iPhone — 1.4.6 (nativa)
-====================================
+WyLingo para iPhone — 1.5.0 (nativa, rehecha contra la web)
+==========================================================
 
 Qué es
 ------
-La app hecha en SwiftUI de verdad, sin meter la web dentro: cada pantalla es nativa.
-Sigue el diseño de tu web V1.3b (mismos colores, mismos carteles, mismo camino en zigzag,
-mismos personajes y mismos audios), pero dibujado con vistas de iOS.
+La app de verdad en SwiftUI, sin meter la web dentro. Esta vez la capa visual se ha
+rehecho comparando pantalla por pantalla con tu web V1.3b, con capturas reales de las
+dos partes al mismo tamaño (iPhone de 393 x 852).
 
-Qué hay hecho y qué no
------------------------
-Hecho y funcionando en el código:
-- Pantalla Aprender: barra de racha/gemas/corazones, cartel de la etapa con su color y su
-  personaje, los dos botones (Guía de gramática y Test de la etapa) y el camino en zigzag con
-  los ocho desplazamientos de la web, nodos de 72x64, burbuja EMPEZAR/SEGUIR y candados.
-- Lección: los nueve tipos de ejercicio de la web (escucha y elige, escribe lo que oyes, ¿es lo
-  que suena?, toca cada palabra para oírla, ordena la frase, completa el espacio en blanco,
-  elige la respuesta del diálogo, elige la palabra entre las tarjetas con personaje y la
-  conversación: te dicen una frase y eliges qué respondes), barra de progreso, comprobar, acierto/fallo con el color de la web y pantalla final
-  que guarda la sección como hecha, cuenta las perfectas y apunta tus fallos.
-- Práctica, con los ocho modos de la web ya funcionando:
-  · Repaso de fallos (con las palabras que has fallado de verdad)
-  · Contrarreloj de 60 s, con récord guardado
-  · Hablar en voz alta (micrófono y reconocimiento de voz)
-  · Test de nivel, que te dice en qué etapa empezar
-  · Dictado (oyes la frase y la escribes)
-  · ¿Verdadero o falso?
-  · Tarjetas de memoria (repaso espaciado con tus palabras)
-  · Pronunciación por sonidos (TH, SH, CH, -ED)
-  Además: la tarjeta de Wylson IA (busca la palabra en el curso y te la lee), el interruptor
-  de práctica sin corazones, tus tarjetas de hoy, tus fallos y tus palabras aprendidas.
-- Liga: clasificación de la semana con los diez personajes y tú (con Wylson), zonas de ascenso
-  y descenso, y el nombre de la liga según tu XP (Bronce, Plata, Oro, Rubí, Diamante).
-- Tienda: el mapache tendero, tus gemas, cofre diario gratis, recargar corazones, congelar
-  racha, doble XP 30 minutos y el cofre sorpresa del perro. Todo con su precio y su efecto.
-- Perfil completo: tus diez estadísticas, habilidades por destreza, meta diaria de XP (10 a
-  100), reto del mes, calendario de racha del mes, misiones de hoy, misiones de la semana,
-  ajustes (sonidos y micrófono), logros con sus niveles y reiniciar progreso.
-- Hoja de texto: el texto de la sección entero, frase a frase con su audio, y las palabras para
-  tocarlas.
-- Ficha de sección nativa, como la hoja de la web: cabecera con Wylson, Empezar/Repetir
-  sección, los botones (Historia, Radio, Gramática, Texto, Hablar), los objetivos en chips y
-  el vocabulario de la sección con su audio.
-- Historia: se lee por frases, cada una con su audio, y al final la pregunta de comprensión.
-- Radio: reproductor del programa, ver el texto y pregunta de comprensión.
-- Gramática: los ejemplos de la sección, cada uno con su audio.
-- Progreso guardado en el móvil: secciones, XP, gemas, corazones, racha con su calendario,
-  fallos, palabras aprendidas, habilidades, misiones cobradas y ajustes.
-- Audios: los 1.779 corregidos van dentro de la app; el resto se piden a la web, igual que
-  hace la V1.3b. Necesita internet para esos.
-- Los 10 personajes con sus poses y Wylson, dentro de la app.
+Qué cambia respecto a la 1.4.6 (la que probaste)
+-----------------------------------------------
+- Fuentes de la web dentro de la app: Baloo 2 y Nunito. Antes se usaba la del sistema.
+- Iconos: los 28 SVG de la web (gato, pesas, escudo, cofre, persona, racha, gema,
+  corazón, rayo, trofeo, estrella, candado, reloj, copo, micro, corona, bombilla,
+  play, pausa, calendario, altavoz...). Antes eran símbolos del sistema.
+- Cabecera igual que la web: el gato, "WyLingo" con la chapa V1.3b y la fila de
+  cuatro stats (racha, XP, gemas, corazones).
+- Portada igual: cartel negro del test de nivel, cartel de la racha, las cuatro
+  tarjetas (meta diaria, liga semanal, misión de hoy, desafío diario), barra de etapa
+  con "Cambiar etapa", cartel de la etapa con su color y Wylson, los dos botones
+  (Guía de gramática y Test de la etapa) y el camino en zigzag con los nodos 72x64,
+  la burbuja EMPEZAR/SEGUIR, candados, cofres cada 5 secciones y la burbuja de Wylson.
+- Práctica igual: las ocho tarjetas con su personaje y su texto, la tarjeta negra de
+  Wylson IA, el interruptor de práctica sin corazones, las tarjetas de hoy, tus fallos
+  y tus palabras aprendidas.
+- Liga igual: cabecera con Wylson y el trofeo, la nota, la clasificación con los diez
+  personajes y tú, zonas de ascenso y descenso, y la fila tuya destacada.
+- Tienda igual: el mapache tendero, tus gemas, cofre diario, recargar corazones,
+  congelar racha, doble XP y el cofre del perro, con sus precios.
+- Perfil igual: tus diez estadísticas, habilidades, meta diaria, reto del mes,
+  calendario de racha, misiones de hoy y de la semana, ajustes, logros y reiniciar.
+- Lección: la barra de arriba con la X, el progreso con el gato y los corazones, el
+  botón COMPROBAR/CONTINUAR y el aviso de acierto o fallo con los colores de la web.
+- Icono de la app: el gato de la web.
 
-Lo que todavía no está:
-- El tutor de Wylson IA de la web llama a una IA por internet; aquí busca la palabra en el
-  curso y te la lee. Si quieres la explicación con IA de verdad, hay que meter una clave.
-- Las misiones de la web que dependen de cosas que aún no existen (niveles legendarios,
-  historias y radios contadas como misión) todavía no cuentan.
+Cómo se ha comprobado esta vez
+------------------------------
+- Compila de verdad: el proyecto se construye con xcodebuild para el simulador de
+  iOS en un Mac (GitHub Actions, macOS 15) y el build termina en BUILD SUCCEEDED.
+- Se instala y se abre en el simulador, y se sacan capturas de cada pantalla.
+- Esas capturas se comparan con la web renderizada al mismo tamaño.
 
-Estado, con la verdad
----------------------
-Escrito en el código y NO compilado ni probado: aquí no hay Xcode. Ábrelo, dale a cmd+R y
-mándame la captura de lo que veas, sobre todo si algo no compila.
+Lo que sigue sin ser idéntico, y lo digo claro
+----------------------------------------------
+- El tutor "Wylson IA": la web llama a una IA por internet; aquí busca la palabra en
+  tu curso y te dice en qué etapa y sección sale. Para IA de verdad hace falta una
+  clave de API, y eso es decisión tuya.
+- Las animaciones de la web (el gato flotando, el brillo de los carteles) no están
+  todas; la app es estática en esos detalles.
 
-Los ejercicios de hablar piden permiso de micrófono y de reconocimiento de voz la primera vez
-(ya vienen declarados en el proyecto). Si lo deniegas, la app te lo dice y sigue funcionando.
-
-Cómo abrirla
+Cómo abrirlo
 ------------
 1. Descomprime el ZIP.
-2. Doble clic en WyLingoApp.xcodeproj.
-3. Elige el simulador de iPhone o tu iPhone.
-4. La firma ya viene con tu Team (L3MF8S45BA), automática.
-5. cmd+R.
+2. Abre WyLingoApp.xcodeproj con Xcode.
+3. Elige un iPhone en la barra de arriba y dale a cmd+R.
+El Team L3MF8S45BA ya va puesto.
 
-Liquid Glass
-------------
-La barra de pestañas usa el cristal del sistema. Para el cristal de iOS 26 hace falta Xcode 26;
-si tu Xcode es anterior, dímelo y lo cambio por material normal.
-
-Versión 1.4.6 (la 1.3.1 era la web metida dentro; esta ya no).
+Si algo falla al compilar en tu Mac, mándame la captura del error y lo arreglo.
