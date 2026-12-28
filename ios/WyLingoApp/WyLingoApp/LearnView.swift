@@ -394,6 +394,36 @@ struct LearnView: View {
                     }
                     .offset(x: off)
                     .padding(.vertical, 11)
+                    if sec.n % 5 == 0 {
+                        let coff = offsets[(i + 4) % offsets.count] * scale
+                        let claimed = progress.claimed.contains("e\(etapa.n)s\(sec.n)")
+                        let claimable = st == .done && !claimed
+                        VStack(spacing: 0) {
+                            Button {
+                                if claimable {
+                                    _ = progress.claim("e\(etapa.n)s\(sec.n)")
+                                    progress.addGems(10)
+                                }
+                            } label: {
+                                ZStack {
+                                    Circle()
+                                        .fill(claimed ? D.nodeGrey : D.yellow)
+                                        .frame(width: 72, height: 64)
+                                        .shadow(color: claimed ? D.nodeGreyDark : D.yellowDark, radius: 0, x: 0, y: 6)
+                                    Ico(name: "chest", size: 34, color: claimed ? D.nodeGreyText : D.ink)
+                                }
+                            }
+                            .buttonStyle(.plain)
+                            Text(claimed ? "Cofre abierto" : (claimable ? "¡Abrir cofre!" : "Completa la sección \(sec.n)"))
+                                .font(F.nunito(13.76, 800))
+                                .foregroundStyle(D.muted)
+                                .multilineTextAlignment(.center)
+                                .frame(maxWidth: 150)
+                                .padding(.top, 10)
+                        }
+                        .offset(x: coff)
+                        .padding(.vertical, 11)
+                    }
                     if i == 3 {
                         HStack(spacing: 10) {
                             WylImg(name: "animo", size: 74)
